@@ -70,7 +70,7 @@ export async function handle(req,res,path,body={}){
    else throw Error('CONTROL_ACTION');
    await s.persist();const ack={...receipt,ack:true,state:s.state,acknowledgedAt:new Date().toISOString()};this.store.put('meta','control:'+receipt.controlId,ack);send(200,ack);return true;
   }
-  if(path==='/api/v2/diagnostics'){send(200,{version:'V0.18.3',node:process.version,sqlite:this.store.db.prepare('SELECT sqlite_version() AS version').get(),current:this.current,lastError:this.lastError??null,chain:this.b.chain.env(),processId:process.pid,resources:{control:process.memoryUsage(),controlCpu:process.cpuUsage(),workers:this.store.list('agents').map(a=>({agentId:a.agentId,rss:a.rss??null,cpu:a.cpu??null,heartbeat:a.heartbeat}))}});return true;}
+  if(path==='/api/v2/diagnostics'){send(200,{version:'V0.19.0',node:process.version,sqlite:this.store.db.prepare('SELECT sqlite_version() AS version').get(),current:this.current,lastError:this.lastError??null,chain:this.b.chain.env(),processId:process.pid,resources:{control:process.memoryUsage(),controlCpu:process.cpuUsage(),workers:this.store.list('agents').map(a=>({agentId:a.agentId,rss:a.rss??null,cpu:a.cpu??null,heartbeat:a.heartbeat}))}});return true;}
   if(path==='/api/v2/environment/init'){await this.b.ensureReady();await this.saveEnvironment();send(200,this.b.chain.env());return true;}
   throw Error('V2_ROUTE');
  }catch(error){this.b.send(res,error.status??400,{error:error.message});return true;}

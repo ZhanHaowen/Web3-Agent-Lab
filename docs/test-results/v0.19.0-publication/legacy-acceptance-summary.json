@@ -1,0 +1,222 @@
+{
+  "suite": "frozen-definition-stop-and-graceful-recovery",
+  "platform": "win32",
+  "buildHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+  "controlPort": 60575,
+  "rpcPort": 60576,
+  "dataDirectory": ".\\artifacts\\v0.19.0-release\\regression\\isolated\\13-worker-shutdown-recovery",
+  "records": [
+    {
+      "caseId": "AT-03",
+      "label": "frozen-definition-executed",
+      "platform": "win32",
+      "sourceCommit": null,
+      "baseCommit": "cc51b37456eaec19ffcd002e07a33d8466fdff28",
+      "buildHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+      "fixtureHash": "150d5f2da5ec1c4505f59e6b0a84763d90b12cbf79ad10c5889752f0ebb1106d",
+      "startedAt": "2026-12-02T09:19:42.121Z",
+      "executionIds": [
+        "d2b06736-2e28-4dfe-9cc9-452a5242edc9"
+      ],
+      "evidenceFiles": [
+        "frozen-definition-d2b06736-2e28-4dfe-9cc9-452a5242edc9.json",
+        "AT03-manifests-and-conflict.json"
+      ],
+      "expected": "Old Job runs against original definition after new version is installed; archived prompts/schema/checker remain frozen.",
+      "actual": {
+        "checker": "peer-2.0",
+        "definitionHash": "7025d32401e2d80d294b0591eabfea631866000e1405dbaca7bca6be7c3511d5",
+        "originalPrompts": {
+          "maker": "Use only Maker tools and your private sell goal. Do not invent acceptance or payment.",
+          "taker": "Use only Taker tools and your own budget. Accept a real received quoteId and inspect the chain order."
+        },
+        "originalSchema": {
+          "sellAmount": "decimal",
+          "buyAmount": "decimal",
+          "deadlineSeconds": "integer"
+        },
+        "checkerVersion": "2.0.0"
+      },
+      "subchecks": "PASS",
+      "coverageReason": "",
+      "status": "PASS",
+      "endedAt": "2026-12-02T09:19:52.705Z"
+    },
+    {
+      "caseId": "AT-12",
+      "label": "stop-before-order",
+      "platform": "win32",
+      "sourceCommit": null,
+      "baseCommit": "cc51b37456eaec19ffcd002e07a33d8466fdff28",
+      "buildHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+      "fixtureHash": "acf59406a6ba7daf175231d8edd507bc034c104919d05b288e7c5ec5a9793763",
+      "startedAt": "2026-12-02T09:19:52.705Z",
+      "executionIds": [
+        "b174b3e5-f275-4947-9f5d-ffa4df2a9b9b"
+      ],
+      "evidenceFiles": [
+        "stop-before-order-b174b3e5-f275-4947-9f5d-ffa4df2a9b9b.json"
+      ],
+      "expected": "Stop before order has no token/allowance/escrow movement and releases lock.",
+      "actual": {
+        "state": "stopped",
+        "assetsUnchanged": true,
+        "environmentLock": false,
+        "transactions": 0
+      },
+      "subchecks": "PASS",
+      "coverageReason": "",
+      "status": "PASS",
+      "endedAt": "2026-12-02T09:19:54.079Z"
+    },
+    {
+      "caseId": "AT-12",
+      "label": "shutdown-open-order-attach-refund",
+      "platform": "win32",
+      "sourceCommit": null,
+      "baseCommit": "cc51b37456eaec19ffcd002e07a33d8466fdff28",
+      "buildHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+      "fixtureHash": "4b0b648f4df8eaf0ab9732b9b5d886b8c72512e2716c02800bda6cd904188d7c",
+      "startedAt": "2026-12-02T09:19:54.079Z",
+      "executionIds": [
+        "1aec3c3c-c9ce-4ea0-8dd3-21811cf8de82"
+      ],
+      "evidenceFiles": [
+        "open-before-shutdown-1aec3c3c-c9ce-4ea0-8dd3-21811cf8de82.json",
+        "open-after-attach-1aec3c3c-c9ce-4ea0-8dd3-21811cf8de82.json",
+        "refund-after-attach-1aec3c3c-c9ce-4ea0-8dd3-21811cf8de82.json"
+      ],
+      "expected": "Open escrow survives real graceful shutdown; restart attaches same chain, retains lock, and unlocks only after one explicit refund receipt.",
+      "actual": {
+        "controlShutdown": {
+          "requested": true,
+          "confirmed": true,
+          "exitCode": 0
+        },
+        "chainInstanceId": "1c764072-7fe6-46d8-b1ec-585c6e9446af",
+        "blockHashPreserved": "0xbbc64b5fea1cf58b3c888567b2d40c0220eaa400edcb99c0390db2fef8a530c8",
+        "resetRejected": {
+          "error": "BUSY: 当前实验尚未结束"
+        },
+        "orderState": 3,
+        "refundHash": "0x860f8b5cc6df228ceef55bf7a17765db567fbc85ff60c12c5b68a91bd5c32912",
+        "refundReceipt": {
+          "type": "eip1559",
+          "status": "success",
+          "cumulativeGasUsed": "51940",
+          "logs": [
+            {
+              "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+              "topics": [
+                "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                "0x000000000000000000000000a513e6e4b8f2a923d98304ec87f64353c4d5c853",
+                "0x000000000000000000000000e00db0f925f845d6a661c84303b241ba57fa8d21"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000000000000000989680",
+              "blockHash": "0x977240449e589365d3a175fd6183765ab013396df71675c0f932992d748a5676",
+              "blockNumber": "13",
+              "blockTimestamp": "0x6553f10d",
+              "transactionHash": "0x860f8b5cc6df228ceef55bf7a17765db567fbc85ff60c12c5b68a91bd5c32912",
+              "transactionIndex": 0,
+              "logIndex": 0,
+              "removed": false
+            },
+            {
+              "address": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+              "topics": [
+                "0xa6eb7cdc219e1518ced964e9a34e61d68a94e4f1569db3e84256ba981ba52753",
+                "0x49b30eca706188087916b41c5bc8b4bcf2598e488ebbf3b8d35f8229965d90ef",
+                "0x000000000000000000000000e00db0f925f845d6a661c84303b241ba57fa8d21"
+              ],
+              "data": "0x",
+              "blockHash": "0x977240449e589365d3a175fd6183765ab013396df71675c0f932992d748a5676",
+              "blockNumber": "13",
+              "blockTimestamp": "0x6553f10d",
+              "transactionHash": "0x860f8b5cc6df228ceef55bf7a17765db567fbc85ff60c12c5b68a91bd5c32912",
+              "transactionIndex": 0,
+              "logIndex": 1,
+              "removed": false
+            }
+          ],
+          "logsBloom": "0x00000000000000000000000000400000000000000240000000000000000000010000000000000000000000002000000000000000000000000000000000000000000000000000000000000008000000000000000010000000010000000000000000000040000000000000000000000000000000000000000000000010000000000000000000000804000000000000000000000000000000000000000200000000000040000000000000000000000000020000000000000000000000000002000000000042000000000000000000000000000000000000000000000000000004000000000080000000000000000800000000000000000000000000000000000000",
+          "transactionHash": "0x860f8b5cc6df228ceef55bf7a17765db567fbc85ff60c12c5b68a91bd5c32912",
+          "transactionIndex": 0,
+          "blockHash": "0x977240449e589365d3a175fd6183765ab013396df71675c0f932992d748a5676",
+          "blockNumber": "13",
+          "gasUsed": "51940",
+          "effectiveGasPrice": "1056128161",
+          "blobGasPrice": "1",
+          "from": "0xe00db0f925f845d6a661c84303b241ba57fa8d21",
+          "to": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+          "contractAddress": null,
+          "blockTimestamp": 1700000013
+        },
+        "assets": {
+          "maker": {
+            "A": "100000000",
+            "B": "0",
+            "allowanceA": "0",
+            "allowanceB": "0"
+          },
+          "taker": {
+            "A": "0",
+            "B": "100000000",
+            "allowanceA": "0",
+            "allowanceB": "0"
+          },
+          "escrow": {
+            "A": "0",
+            "B": "0"
+          }
+        },
+        "environmentLock": false
+      },
+      "subchecks": "PASS",
+      "coverageReason": "",
+      "status": "PASS",
+      "endedAt": "2026-12-02T09:20:10.240Z"
+    },
+    {
+      "caseId": "AT-15",
+      "label": "incompatible-rejection-and-step-budget",
+      "platform": "win32",
+      "sourceCommit": null,
+      "baseCommit": "cc51b37456eaec19ffcd002e07a33d8466fdff28",
+      "buildHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+      "fixtureHash": "bd8d21cbafbdb4262c82c2ba76ca7040913b64236d65a10d87ae5e907e148a2c",
+      "startedAt": "2026-12-02T09:20:10.242Z",
+      "executionIds": [
+        "c417c2f3-a97e-4b27-981e-393fab0a0f46",
+        "b15c7b00-e823-4067-8303-ee41829d1753"
+      ],
+      "evidenceFiles": [
+        "incompatible-rejected-c417c2f3-a97e-4b27-981e-393fab0a0f46.json",
+        "negotiation-step-budget-b15c7b00-e823-4067-8303-ee41829d1753.json"
+      ],
+      "expected": "Incompatible goals reject without settlement; exhausted negotiation has an explicit step_budget outcome without funds movement or fulfilled label.",
+      "actual": {
+        "rejectionActors": [
+          "taker"
+        ],
+        "rejectionBusiness": "no_deal",
+        "budgetSteps": 3,
+        "budgetBusiness": "failed",
+        "transactionCounts": [
+          0,
+          0
+        ]
+      },
+      "subchecks": "PASS",
+      "coverageReason": "The scripted scene ends on the first peer rejection, so a separate explicit Maker rejection event required by the strict reading of the standard is not produced. Both no-transfer branches pass; AT-15 remains partial.",
+      "status": "BLOCKED",
+      "endedAt": "2026-12-02T09:20:14.131Z"
+    }
+  ],
+  "shutdown": {
+    "requested": true,
+    "confirmed": true,
+    "exitCode": 0
+  },
+  "acceptanceStatus": "NOT_FULLY_ACCEPTED",
+  "note": "Supplemental API evidence only. AT-11 still lacks pending-confirmation/resume-once coverage and screen recording. Never interpret subchecks PASS as all AT-01..AT-36 accepted."
+}

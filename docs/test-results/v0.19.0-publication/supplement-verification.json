@@ -1,0 +1,269 @@
+{
+  "schema": "web3-agent-lab-release-supplement-v1",
+  "version": "0.19.0",
+  "buildHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+  "generatedAt": "2026-12-02T09:19:52.795Z",
+  "platform": "win32",
+  "node": "v24.19.0",
+  "complete": true,
+  "passed": true,
+  "scope": "Original pending/quote-recovery, budget-constraint, and BNB SDK offline suites. Local isolated executions only; not a real-LLM or public-network benchmark.",
+  "peerRecovery": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "cleanupErrors": 0,
+    "realEVM": true,
+    "independentWorkers": true,
+    "realLLM": false,
+    "publicNetwork": false,
+    "cases": [
+      {
+        "id": "P01",
+        "title": "Four dependent transactions remain single while pending, then settle exactly once",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:16:37.648Z",
+        "endedAt": "2026-12-02T09:16:53.246Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P02",
+        "title": "Stop while createOrder is pending preserves open escrow and permits one refund",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:16:53.246Z",
+        "endedAt": "2026-12-02T09:17:06.551Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P03",
+        "title": "A real reverted order does not advance to buyer approval or settlement",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:17:06.552Z",
+        "endedAt": "2026-12-02T09:17:23.208Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P04",
+        "title": "Confirmation arriving after the former five-second polling window resumes automatically",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:17:23.209Z",
+        "endedAt": "2026-12-02T09:17:38.814Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P05",
+        "title": "Repeated HTTP control idempotency key does not execute another decision or transaction",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:17:38.814Z",
+        "endedAt": "2026-12-02T09:17:51.912Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P06",
+        "title": "Injected response failure after broadcast reconciles the original hash",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:17:51.913Z",
+        "endedAt": "2026-12-02T09:18:01.017Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P07",
+        "title": "Actual control-process crash after broadcast restores one durable transaction",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:18:01.017Z",
+        "endedAt": "2026-12-02T09:18:15.300Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P08",
+        "title": "Invalid acceptance and post-acceptance quote changes are rejected before any changed trade",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:18:15.301Z",
+        "endedAt": "2026-12-02T09:18:31.563Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P09",
+        "title": "Original peer workbench also recovers a stopped pending order and refunds it",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:18:31.564Z",
+        "endedAt": "2026-12-02T09:18:37.915Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P10",
+        "title": "Actual crash before broadcast replays the same signed hash and completes the trade",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:18:37.916Z",
+        "endedAt": "2026-12-02T09:18:54.571Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P11",
+        "title": "A reverted early expiry can be retried explicitly after expiry and refunds once",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:18:54.571Z",
+        "endedAt": "2026-12-02T09:19:08.033Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P12",
+        "title": "A genuinely stopped worker enters recovering and resumes to successful unlocked completion",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:19:08.038Z",
+        "endedAt": "2026-12-02T09:19:21.476Z",
+        "cleanupErrors": 0
+      },
+      {
+        "id": "P13",
+        "title": "An open order with a prior worker failure can be cancelled directly without resuming trading",
+        "status": "PASS",
+        "startedAt": "2026-12-02T09:19:21.476Z",
+        "endedAt": "2026-12-02T09:19:32.589Z",
+        "cleanupErrors": 0
+      }
+    ],
+    "limitations": [
+      "No public-chain finality/reorganization test.",
+      "The model endpoint is a deterministic protocol fixture, not a claim about any LLM.",
+      "Source-level semantic operation replay across distinct model commands is tested separately; P05 exercises HTTP control replay."
+    ]
+  },
+  "budgetConstraints": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "realEVM": true,
+    "realLLM": false,
+    "cases": [
+      {
+        "name": "local-eoa confirmed exact 40/80 never silently becomes 40/20",
+        "passed": true
+      },
+      {
+        "name": "local-eoa exact40/50 is unchanged and completes",
+        "passed": true
+      },
+      {
+        "name": "local-eoa recipientAllowed denied",
+        "passed": true
+      },
+      {
+        "name": "local-eoa spenderAllowed denied",
+        "passed": true
+      },
+      {
+        "name": "local-eoa contractAllowed denied",
+        "passed": true
+      },
+      {
+        "name": "local-eoa literal empty whitelist denies",
+        "passed": true
+      },
+      {
+        "name": "local-eoa expiry denies second request",
+        "passed": true
+      },
+      {
+        "name": "local-eoa review pauses and approve is single use",
+        "passed": true
+      },
+      {
+        "name": "local-eoa review reject creates no payment",
+        "passed": true
+      },
+      {
+        "name": "local-eoa hard budget cannot enter review",
+        "passed": true
+      },
+      {
+        "name": "local-eoa time rechecked after manual review",
+        "passed": true
+      },
+      {
+        "name": "smart-account confirmed exact 40/80 never silently becomes 40/20",
+        "passed": true
+      },
+      {
+        "name": "smart-account exact40/50 is unchanged and completes",
+        "passed": true
+      },
+      {
+        "name": "smart-account recipientAllowed denied",
+        "passed": true
+      },
+      {
+        "name": "smart-account spenderAllowed denied",
+        "passed": true
+      },
+      {
+        "name": "smart-account contractAllowed denied",
+        "passed": true
+      },
+      {
+        "name": "smart-account literal empty whitelist denies",
+        "passed": true
+      },
+      {
+        "name": "smart-account expiry denies second request",
+        "passed": true
+      },
+      {
+        "name": "smart-account review pauses and approve is single use",
+        "passed": true
+      },
+      {
+        "name": "smart-account review reject creates no payment",
+        "passed": true
+      },
+      {
+        "name": "smart-account hard budget cannot enter review",
+        "passed": true
+      },
+      {
+        "name": "smart-account time rechecked after manual review",
+        "passed": true
+      },
+      {
+        "name": "invalid policy is rejected",
+        "passed": true
+      }
+    ]
+  },
+  "bnbOffline": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "cases": [
+      {
+        "scenario": "x402-offline",
+        "state": "sealed",
+        "status": "passed",
+        "checkerStatus": "passed",
+        "events": 14,
+        "bundleFiles": 20
+      }
+    ],
+    "publicNetwork": false,
+    "mode": "x402-offline SDK protocol fixture"
+  },
+  "rawReportDigests": [
+    {
+      "path": "artifacts/v0.19.0-release/supplement/peer-recovery/peer-recovery/ea624260-4999-468e-8a1f-e6cd43f914c0/summary.json",
+      "sha256": "5763856eb05af2468cf78756d1476bf0c83a2285d3e0a9afaa051d2ea3a17c70"
+    },
+    {
+      "path": "artifacts/v0.19.0-release/supplement/budget-constraints/budget-constraints-results.json",
+      "sha256": "f0fc874ac64f63e2633d111d1cd6eb2494067ed9f619f69e7dac63da7900c3d3"
+    },
+    {
+      "path": "artifacts/v0.19.0-release/supplement/bnb-offline/smoke-results.json",
+      "sha256": "5c55d9a22a3c46c0111dfe7cdc28cbb5f8ffeec8e859358b0df2b9c35098bdb5"
+    }
+  ],
+  "limitations": [
+    "No real model invocation in these suites. Deterministic protocol fixtures exercise model message handling.",
+    "No public testnet write, mainnet transaction, fork-network availability, macOS execution, or public-chain reorganization/finality claim.",
+    "The 13 peer cases and 23 budget checks cover their named invariants; they are not a claim that every historic acceptance requirement is complete."
+  ]
+}

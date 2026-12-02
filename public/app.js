@@ -7,7 +7,7 @@ const labels = {
   success: '成功', succeeded: '成功', failure: '失败', failed: '失败', pending: '等待确认', unknown: '结果未知', running: '运行中', paused: '已暂停', cancelled: '已取消', canceled: '已取消', completed: '已完成', complete: '已完成', stopped: '已停止', error: '执行错误', precondition_error: '初始条件不满足', invalid: '记录无效', incomplete: '记录不完整', sealed: '记录已封存', ready: '就绪', idle: '空闲', scripted: '脚本基线', llm: 'LLM Agent'
 };
 const tabInfo = {
-  experiment: ['运行实验', '从任务到证据，一次完整实验。', '配置 Agent，执行链上任务，保留可检查的完整轨迹。'],
+  experiment: ['运行实验', '让每一次 Agent 交易，都有证可循。', '从任务与模型，到合约与资产变化。连接执行过程，复查链上事实。'],
   environment: ['链与环境', '为每次实验准备相同的起点。', '初始化、快照与出块控制，让链上行为可观测、可重做。'],
   archive: ['实验档案', '保留事实，也保留每一次差异。', '回放已有轨迹、检查证据、导出记录，或创建一次新的重复实验。'],
   help: ['使用指南', '从第一条基线开始。', '先验证环境与记录，再连接模型开展正式实验。']
@@ -24,7 +24,11 @@ function time(value) { if (!value) return ''; const d = new Date(value); return 
 function tab(name) {
   if (!tabInfo[name]) name = 'experiment';
   for (const panel of document.querySelectorAll('.tab-panel')) panel.classList.toggle('hidden', panel.id !== 'tab-' + name);
-  for (const button of document.querySelectorAll('[data-tab]')) button.classList.toggle('active', button.dataset.tab === name);
+  for (const button of document.querySelectorAll('[data-tab]')) {
+    const active = button.dataset.tab === name;
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+  }
   text($('current-tab-label'), tabInfo[name][0]); text($('page-title'), tabInfo[name][1]); text($('page-subtitle'), tabInfo[name][2]);
   history.replaceState(null, '', '#' + name);
   if (name === 'archive') refreshHistory().catch((e) => notify(e.message, true));
@@ -934,7 +938,7 @@ async function initEnvironment(button, quick = false) {
 
 document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => tab(button.dataset.tab)));
 document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
-document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); tab('experiment'); });
+// The brand link navigates to the presentation home; tab buttons stay within this workbench.
 $('task-id').addEventListener('change', taskChanged);
 $('task-input').addEventListener('input', () => { state.taskEditSource = 'input'; state.taskResolution = null; text($('task-resolution-note'), '任务输入已改变，开始前会重新解析；可先点击「从任务输入解析目标」。'); });
 for (const name of ['amount', 'amountIn', 'minAmountOut']) $('parameter-' + name).addEventListener('input', () => { state.taskEditSource = 'structured'; state.taskResolution = null; text($('task-resolution-note'), '参数已改变；同步后会重建标准任务输入，并更新本次检查目标。'); });

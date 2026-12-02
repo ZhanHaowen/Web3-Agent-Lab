@@ -1,0 +1,119 @@
+{
+  "schema": "v0190-publication-evidence-v1",
+  "version": "0.19.0",
+  "sourceHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+  "builtAt": "2026-12-02T09:15:31.916Z",
+  "generatedAt": "2026-12-02T09:26:03.374Z",
+  "baselineCommit": "cb319fb70a9ed157185800bb66fffe2a79aa5e7c",
+  "scope": "Local Windows/Anvil release checks; public derived summaries, no original private experiment bundles. GUI and supplement are separate suites; counts must not be added across nested levels.",
+  "files": [
+    {
+      "source": "artifacts/v0.19.0-release/regression/summary.json",
+      "published": "full-summary.json",
+      "sourceBytes": 30152,
+      "sourceSha256": "7a768f81c193e179eda778c6d66442bd9edcc4009e7b0aa84d409424ceceb045",
+      "publishedBytes": 21227,
+      "publishedSha256": "fc509c539942368936b69295169e849a9af944f55f95514b50de78ccb5896a3d",
+      "transformation": "repository paths normalized to relative paths; JSON formatting normalized; result values retained"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/regression/03-doctor.log",
+      "published": "doctor.json",
+      "sourceBytes": 629,
+      "sourceSha256": "3c1ccda59b9c29a8177fbf18afdce97ce6c873b988b0a3f2deddbae372c0755d",
+      "publishedBytes": 629,
+      "publishedSha256": "3c1ccda59b9c29a8177fbf18afdce97ce6c873b988b0a3f2deddbae372c0755d",
+      "transformation": "repository paths normalized to relative paths; JSON formatting normalized; result values retained"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/supplement/peer-recovery/peer-recovery/ea624260-4999-468e-8a1f-e6cd43f914c0/summary.json",
+      "published": "peer-summary.json",
+      "sourceBytes": 11742,
+      "sourceSha256": "5763856eb05af2468cf78756d1476bf0c83a2285d3e0a9afaa051d2ea3a17c70",
+      "publishedBytes": 11743,
+      "publishedSha256": "9f01a995e006ca004ae7d0b6de0b194f1afb6f78c7850d8fa4c4e5c1ce6cf11c",
+      "transformation": "repository paths normalized to relative paths; JSON formatting normalized; result values retained"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/supplement/budget-constraints/budget-constraints-results.json",
+      "published": "budget-results.json",
+      "sourceBytes": 2288,
+      "sourceSha256": "f0fc874ac64f63e2633d111d1cd6eb2494067ed9f619f69e7dac63da7900c3d3",
+      "publishedBytes": 2289,
+      "publishedSha256": "16d5020ff8fc51109691188c17791aedcbe7ca92378231ee9fedabee0acde220",
+      "transformation": "repository paths normalized to relative paths; JSON formatting normalized; result values retained"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/supplement/bnb-offline/smoke-results.json",
+      "published": "bnb-smoke-results.json",
+      "sourceBytes": 272,
+      "sourceSha256": "5c55d9a22a3c46c0111dfe7cdc28cbb5f8ffeec8e859358b0df2b9c35098bdb5",
+      "publishedBytes": 272,
+      "publishedSha256": "5c55d9a22a3c46c0111dfe7cdc28cbb5f8ffeec8e859358b0df2b9c35098bdb5",
+      "transformation": "repository paths normalized to relative paths; JSON formatting normalized; result values retained"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/regression/results/13-worker-shutdown-recovery/acceptance-final-recovery/supplement/summary.json",
+      "published": "legacy-acceptance-summary.json",
+      "sourceBytes": 9691,
+      "sourceSha256": "fb3bc47ba07612cd60d20fad64ef71073757845fa2522a0055435a9b36280d1e",
+      "publishedBytes": 9607,
+      "publishedSha256": "faa9427127b817df5f03e154f794dd8deab4238a5c42eb5418a4eeb8549d77cf",
+      "transformation": "repository paths normalized to relative paths; JSON formatting normalized; result values retained"
+    },
+    {
+      "source": "artifacts/research-dataset/2026-12-02T09-24-52-625Z/smoke-report.json",
+      "published": "research-dataset-smoke-report.json",
+      "sourceBytes": 19375,
+      "sourceSha256": "67054aa6bfe4f9f8ba4cb0b00655db22ad1b597746418b11293d142f0e467390",
+      "publishedBytes": 16316,
+      "publishedSha256": "d5534a80cd68eeaa5f5cea4b48b1366e5598c5bd57ebad5877236f4fd245f5ce",
+      "transformation": "repository paths normalized to relative paths; JSON formatting normalized; result values retained"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/gui-verification.json",
+      "published": "gui-verification.json",
+      "sourceBytes": 10437,
+      "sourceSha256": "46bd8da208583f1333dd0fb961dcb47dee1b36b39d129292b680a77232994a43",
+      "publishedBytes": 10437,
+      "publishedSha256": "46bd8da208583f1333dd0fb961dcb47dee1b36b39d129292b680a77232994a43",
+      "transformation": "repository paths normalized to relative paths; JSON formatting normalized; result values retained"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/supplement-verification.json",
+      "published": "supplement-verification.json",
+      "sourceBytes": 8697,
+      "sourceSha256": "732eebc141876496719bbbe544e6e4ad72a3db7978ded0eb41818617107e8a3f",
+      "publishedBytes": 8697,
+      "publishedSha256": "732eebc141876496719bbbe544e6e4ad72a3db7978ded0eb41818617107e8a3f",
+      "transformation": "repository paths normalized to relative paths; JSON formatting normalized; result values retained"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/gui-verification.md",
+      "published": "gui-verification.md",
+      "sourceBytes": 3390,
+      "sourceSha256": "881812eaa912d3ae9a69bef779d0a948b07d9c4a35db0337f416a8bcef9dbb82",
+      "publishedBytes": 3390,
+      "publishedSha256": "881812eaa912d3ae9a69bef779d0a948b07d9c4a35db0337f416a8bcef9dbb82",
+      "transformation": "verbatim approved public artifact"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/home-desktop.png",
+      "published": "home-desktop.png",
+      "sourceBytes": 1108675,
+      "sourceSha256": "2e96113f09ac2be659337f09ac3d72d53911285e98acfa9499963534c57238f0",
+      "publishedBytes": 1108675,
+      "publishedSha256": "2e96113f09ac2be659337f09ac3d72d53911285e98acfa9499963534c57238f0",
+      "transformation": "verbatim approved public artifact"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/workbench-real-run.png",
+      "published": "workbench-real-run.png",
+      "sourceBytes": 172992,
+      "sourceSha256": "993c38396b334109fc0a5d7f3eace39542b2aeaffac65708cc0ca9003e0f3b15",
+      "publishedBytes": 172992,
+      "publishedSha256": "993c38396b334109fc0a5d7f3eace39542b2aeaffac65708cc0ca9003e0f3b15",
+      "transformation": "verbatim approved public artifact"
+    }
+  ]
+}

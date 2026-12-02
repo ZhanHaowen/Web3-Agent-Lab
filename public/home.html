@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="AgentPayTrace — 面向多链环境与智能体支付协议的交互溯源与可复现实验平台。">
+  <title>AgentPayTrace · Web3 × AI 实验平台</title>
+  <link rel="stylesheet" href="/home.css">
+  <script src="/home.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <div class="home-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="AgentPayTrace 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 23V9h16v14H8Zm0-14 8 7 8-7m-8 7v11" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="9" r="3" fill="currentColor"/><circle cx="24" cy="9" r="3" fill="currentColor"/><circle cx="16" cy="26" r="3" fill="currentColor"/></svg>
+        <span>AgentPayTrace<small>WEB3 AGENT LAB</small></span>
+      </a>
+      <nav class="header-nav" aria-label="首页导航">
+        <a href="#capabilities">平台能力</a>
+        <a href="/research.html">支付协议与研究</a>
+        <a href="/index.html#archive">实验档案</a>
+      </nav>
+      <a class="header-workbench" href="/index.html#experiment">进入工作台 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="cosmos" aria-hidden="true">
+          <div class="orbital-halo"></div>
+          <div class="planet-fallback"></div>
+          <canvas id="network-globe" aria-hidden="true"></canvas>
+          <div class="cosmos-shade"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-eyebrow"><span class="signal-dot" aria-hidden="true"></span> WEB3 × AI · RESEARCH INFRASTRUCTURE</div>
+          <h1 id="hero-title">让 Agent 的每次交互<br><span>都有迹可循</span><i aria-hidden="true">.</i></h1>
+          <p class="hero-description">面向多链环境与智能体支付协议的<br class="desktop-break">交互溯源与可复现实验平台。</p>
+          <div class="hero-actions">
+            <a class="button-primary" href="/index.html#experiment">进入实验工作台 <span aria-hidden="true">↗</span></a>
+            <a class="button-secondary" href="/index.html#archive"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="4" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="10" cy="15" r="2"/><path d="m6 5 7 0M5 7l4 6m5-6-3 6"/></svg>查看交互溯源</a>
+          </div>
+          <div class="hero-proof"><span>真实 EVM 执行</span><span>原始证据采集</span><span>独立结果检查</span></div>
+        </div>
+        <div class="orbital-label orbital-label-one" aria-hidden="true"><span class="node-dot"></span> AGENT / TOOL / CONTRACT</div>
+        <div class="orbital-label orbital-label-two" aria-hidden="true"><span class="small-cross">+</span> TRACE EVERY INTERACTION</div>
+        <div class="hero-bottom">
+          <a class="scroll-link" href="#capabilities"><span aria-hidden="true">↓</span> 探索实验能力</a>
+          <div class="hero-meta"><span>WEB3 AGENT LAB / V0.19.0</span><button id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停背景动效"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><span>暂停动效</span></button></div>
+        </div>
+      </section>
+
+      <section class="capability-strip" aria-label="平台支持的实验能力">
+        <a href="/testnet.html"><span class="strip-index">01</span><div><strong>多链实验环境</strong><small>本地 Anvil / 公开测试网预览</small></div><span class="strip-arrow" aria-hidden="true">↗</span></a>
+        <a href="/tasks.html"><span class="strip-index">02</span><div><strong>独立 Agent 协作</strong><small>任务发布 / 协商 / 链上交割</small></div><span class="strip-arrow" aria-hidden="true">↗</span></a>
+        <a href="/research.html"><span class="strip-index">03</span><div><strong>支付协议研究</strong><small>采购选择 / 支付轨迹 / 隐私评估</small></div><span class="strip-arrow" aria-hidden="true">↗</span></a>
+        <a href="/index.html#archive"><span class="strip-index">04</span><div><strong>交互溯源与回放</strong><small>原始记录 / 关系图 / 独立复查</small></div><span class="strip-arrow" aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="capabilities" id="capabilities" aria-labelledby="capabilities-title">
+        <div class="section-heading"><div><p class="section-eyebrow">ONE WORKSPACE. CONNECTED EVIDENCE.</p><h2 id="capabilities-title">连接执行过程，<br class="mobile-break">让研究有据可依。</h2></div><p>从一次工具调用到一笔链上交易，<br>在可控环境中观察、干预与复查。</p></div>
+        <div class="feature-grid">
+          <a class="feature-card" href="/index.html#experiment">
+            <div class="feature-top"><span class="feature-number">01 / EXECUTE</span><span class="feature-open" aria-hidden="true">↗</span></div>
+            <div class="feature-art art-execute" aria-hidden="true"><span>任务</span><i></i><span>Agent</span><i></i><span>链上执行</span></div>
+            <h3>从意图，到真实执行</h3><p>配置模型、工具与任务，在本地 EVM 中执行查询、转账、授权和兑换。API 与本地模型使用同一采集流程。</p><span class="feature-link">运行 Agent 实验 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="feature-card" href="/tasks.html">
+            <div class="feature-top"><span class="feature-number">02 / COLLABORATE</span><span class="feature-open" aria-hidden="true">↗</span></div>
+            <div class="feature-art art-collaborate" aria-hidden="true"><span>AGENT A</span><i>⇄</i><span>AGENT B</span></div>
+            <h3>让独立 Agent 协作交易</h3><p>独立发布任务、部署 Agent 进程，观察协商、授权、成交与服务交付，检查多方交互的实际链上结果。</p><span class="feature-link">进入任务与 Agent 中心 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="feature-card" href="/research.html">
+            <div class="feature-top"><span class="feature-number">03 / INVESTIGATE</span><span class="feature-open" aria-hidden="true">↗</span></div>
+            <div class="feature-art art-research" aria-hidden="true"><span>支付</span><i></i><span>公开轨迹</span><i></i><span>推断评估</span></div>
+            <h3>以支付轨迹，研究行为边界</h3><p>构造真实采购选择，分离私有真值与公开观察者视图，评估任务、预算与采购策略的可推断性。</p><span class="feature-link">探索支付与隐私实验 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="feature-card" href="/index.html#archive">
+            <div class="feature-top"><span class="feature-number">04 / REPRODUCE</span><span class="feature-open" aria-hidden="true">↗</span></div>
+            <div class="feature-art art-evidence" aria-hidden="true"><span>MODEL</span><i>↗</i><span>TOOL</span><i>↗</i><span>TX</span></div>
+            <h3>保留证据，复查每一步</h3><p>关联模型、工具、合约与资产变化。导出原始轨迹和溯源图，离线回放已有证据，按条件重新执行实验。</p><span class="feature-link">查看实验档案 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <div class="research-note"><span class="research-note-mark" aria-hidden="true">+</span><p>研究环境与支持范围以各模块的实际检查结果为准。公开测试网入口保留预览状态；页面动效仅用于展示，不代表实时交易或网络活动。</p></div>
+      </section>
+    </main>
+    <footer class="site-footer"><a href="/" class="footer-brand">AgentPayTrace<span>WEB3 AGENT LAB</span></a><p>面向多链环境与智能体支付协议的交互溯源与可复现实验平台</p><span class="footer-version">V0.19.0 · Research Beta</span></footer>
+  </div>
+</body>
+</html>

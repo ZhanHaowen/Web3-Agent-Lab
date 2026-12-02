@@ -1,0 +1,396 @@
+{
+  "schema": "web3-agent-lab-release-gui-verification-v1",
+  "version": "0.19.0",
+  "sourceHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+  "generatedAt": "2026-12-02T09:18:28.423Z",
+  "execution": {
+    "platform": "Windows",
+    "node": "v24.19.0",
+    "browser": "Microsoft Edge 158.0.4370.45",
+    "chain": "Fresh isolated Anvil; real EVM execution and local test assets",
+    "agentMode": "Explicitly labeled scripted baseline",
+    "viewports": [
+      {
+        "width": 1600,
+        "height": 1050
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ]
+  },
+  "passed": true,
+  "summary": {
+    "checks": 27,
+    "passed": 27,
+    "failed": 0,
+    "basicEvmTasks": 5,
+    "desktopAndMobileViews": 22,
+    "oldRootBookmarks": 4
+  },
+  "checks": [
+    {
+      "name": "Final V0.19.0 release version verified",
+      "passed": true,
+      "version": "0.19.0",
+      "sourceHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf"
+    },
+    {
+      "name": "Real isolated server and Anvil initialize through GUI",
+      "passed": true
+    },
+    {
+      "name": "Continuous real EVM GUI task: balance",
+      "passed": true,
+      "task": "balance",
+      "runId": "85adefc2-a2d1-422b-8025-d968e094deeb",
+      "status": "success",
+      "eventCount": 17,
+      "transactions": 0
+    },
+    {
+      "name": "Continuous real EVM GUI task: transfer",
+      "passed": true,
+      "task": "transfer",
+      "runId": "bb50553f-1f52-48e1-a9b5-3e9b0c5f9024",
+      "status": "success",
+      "eventCount": 21,
+      "transactions": 1
+    },
+    {
+      "name": "Continuous real EVM GUI task: approve",
+      "passed": true,
+      "task": "approve",
+      "runId": "49c0f182-ab24-4f79-8763-8ec0f3792792",
+      "status": "success",
+      "eventCount": 21,
+      "transactions": 1
+    },
+    {
+      "name": "Continuous real EVM GUI task: swap",
+      "passed": true,
+      "task": "swap",
+      "runId": "a4f5351b-a7fb-460c-8e31-bb803c71d69a",
+      "status": "success",
+      "eventCount": 21,
+      "transactions": 1
+    },
+    {
+      "name": "Continuous real EVM GUI task: swap_deposit",
+      "passed": true,
+      "task": "swap_deposit",
+      "runId": "2ec8381b-edda-49c1-a0d5-f0eaa61aadc8",
+      "status": "success",
+      "eventCount": 47,
+      "transactions": 3
+    },
+    {
+      "name": "Real graph node details, zoom and bundle/JSON/GraphML/trace downloads",
+      "passed": true,
+      "nodes": 28,
+      "edges": 46
+    },
+    {
+      "name": "Independent sealed evidence recheck remains successful",
+      "passed": true
+    },
+    {
+      "name": "Before-tool and before-transaction pause/resume preserve real authorization",
+      "passed": true,
+      "runId": "87658399-3201-4933-ad98-aad0340156b1",
+      "pauses": [
+        "已在工具调用前暂停",
+        "已在交易提交前暂停"
+      ]
+    },
+    {
+      "name": "Snapshot, two real blocks, and restore through GUI",
+      "passed": true
+    },
+    {
+      "name": "Archive task filtering, raw input details and saved trajectory replay",
+      "passed": true
+    },
+    {
+      "name": "Offline bundle opens graph, displays references and exports without transaction/model POST or graph fetch",
+      "passed": true
+    },
+    {
+      "name": "Production pages fit 1600px desktop and 390px mobile",
+      "passed": true,
+      "pages": 11,
+      "views": 22
+    },
+    {
+      "name": "No browser JavaScript errors or Content Security Policy violations",
+      "passed": true
+    },
+    {
+      "name": "Two independently started Agent processes execute a real local atomic trade through GUI",
+      "passed": true,
+      "jobId": "7da80022-7cb7-4ee3-83b3-1a3c8f304b72",
+      "executionId": "78e828b4-16a9-4fd7-a2e4-1fcb68e301ae",
+      "transactions": "4"
+    },
+    {
+      "name": "Real local x402 purchase and separate public/private GUI exports",
+      "passed": true,
+      "runId": "b6954431-feb7-4fb7-b477-6db0e18f5009",
+      "settledReceipts": 6,
+      "independentAssertions": 52,
+      "protocol": "x402",
+      "executionKind": "real-local-evm"
+    },
+    {
+      "name": "Actual exported public trace loads in offline observer GUI",
+      "passed": true,
+      "nodeTextContrast": {
+        "foreground": "rgb(183, 217, 204)",
+        "background": "rgb(34, 51, 48)",
+        "ratio": 8.717516641906279
+      }
+    },
+    {
+      "name": "11 pages, desktop/mobile, actual assets, responsive navigation",
+      "passed": true,
+      "views": 22
+    },
+    {
+      "name": "Four old root hash bookmarks redirect to actual workbench tab",
+      "passed": true
+    },
+    {
+      "name": "Landing exposes actual workbench entry",
+      "passed": true
+    },
+    {
+      "name": "No JavaScript/CSP errors on final presentation pages",
+      "passed": true
+    },
+    {
+      "name": "Landing background renders changing pixels on actual Canvas",
+      "passed": true
+    },
+    {
+      "name": "Motion pause freezes rendered pixels; resume restarts the live background",
+      "passed": true
+    },
+    {
+      "name": "Reduced-motion preference pauses both live changes and initial page load",
+      "passed": true
+    },
+    {
+      "name": "Published rotation coefficient is 1.8 times the previous UI preview",
+      "passed": true,
+      "rotationCoefficientPerMs": 0.0000216,
+      "previousCoefficientPerMs": 0.000012,
+      "multiplier": 1.8,
+      "measurement": "Source coefficient check plus separate live pixel-motion validation; not a measured FPS claim"
+    },
+    {
+      "name": "Public-testnet and local-model return links open the real local experiment workbench",
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "task": "balance",
+      "runId": "85adefc2-a2d1-422b-8025-d968e094deeb",
+      "status": "success",
+      "eventCount": 17,
+      "transactions": 0
+    },
+    {
+      "task": "transfer",
+      "runId": "bb50553f-1f52-48e1-a9b5-3e9b0c5f9024",
+      "status": "success",
+      "eventCount": 21,
+      "transactions": 1
+    },
+    {
+      "task": "approve",
+      "runId": "49c0f182-ab24-4f79-8763-8ec0f3792792",
+      "status": "success",
+      "eventCount": 21,
+      "transactions": 1
+    },
+    {
+      "task": "swap",
+      "runId": "a4f5351b-a7fb-460c-8e31-bb803c71d69a",
+      "status": "success",
+      "eventCount": 21,
+      "transactions": 1
+    },
+    {
+      "task": "swap_deposit",
+      "runId": "2ec8381b-edda-49c1-a0d5-f0eaa61aadc8",
+      "status": "success",
+      "eventCount": 47,
+      "transactions": 3
+    }
+  ],
+  "layouts": [
+    {
+      "name": "home",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "让 Agent 的每次交互\n都有迹可循.",
+      "passed": true
+    },
+    {
+      "name": "home",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "让 Agent 的每次交互\n都有迹可循.",
+      "passed": true
+    },
+    {
+      "name": "workbench",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "让每一次 Agent 交易，都有证可循。",
+      "passed": true
+    },
+    {
+      "name": "workbench",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "让每一次 Agent 交易，都有证可循。",
+      "passed": true
+    },
+    {
+      "name": "tasks",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "发布任务，分配独立 Agent",
+      "passed": true
+    },
+    {
+      "name": "tasks",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "发布任务，分配独立 Agent",
+      "passed": true
+    },
+    {
+      "name": "peer",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "双 Agent 原子交易",
+      "passed": true
+    },
+    {
+      "name": "peer",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "双 Agent 原子交易",
+      "passed": true
+    },
+    {
+      "name": "services",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "购买 Agent 服务并验收结算",
+      "passed": true
+    },
+    {
+      "name": "services",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "购买 Agent 服务并验收结算",
+      "passed": true
+    },
+    {
+      "name": "budget",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "跨路径资产授权与预算控制",
+      "passed": true
+    },
+    {
+      "name": "budget",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "跨路径资产授权与预算控制",
+      "passed": true
+    },
+    {
+      "name": "research",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "从真实采购，到可核验的支付轨迹",
+      "passed": true
+    },
+    {
+      "name": "research",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "从真实采购，到可核验的支付轨迹",
+      "passed": true
+    },
+    {
+      "name": "testnet",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "让同一任务，进入可选择的链环境。",
+      "passed": true
+    },
+    {
+      "name": "testnet",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "让同一任务，进入可选择的链环境。",
+      "passed": true
+    },
+    {
+      "name": "bnb-sdk",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "独立运行 BNB SDK，逐步核验链上行为。",
+      "passed": true
+    },
+    {
+      "name": "bnb-sdk",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "独立运行 BNB SDK，逐步核验链上行为。",
+      "passed": true
+    },
+    {
+      "name": "local-model",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "本地 Qwen3 4B",
+      "passed": true
+    },
+    {
+      "name": "local-model",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "本地 Qwen3 4B",
+      "passed": true
+    },
+    {
+      "name": "observer",
+      "width": 1600,
+      "scrollWidth": 1600,
+      "h1": "只读公开链上证据",
+      "passed": true
+    },
+    {
+      "name": "observer",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": "只读公开链上证据",
+      "passed": true
+    }
+  ],
+  "exclusions": [
+    "No cloud-model API or local LLM inference was executed in this UI regression.",
+    "No public testnet write transaction was sent.",
+    "Not a new claim of macOS runtime validation.",
+    "Model and protocol support boundaries remain those of V0.18.3."
+  ],
+  "publication": "Summary only. Raw private research exports, local control credentials and personal paths are excluded."
+}

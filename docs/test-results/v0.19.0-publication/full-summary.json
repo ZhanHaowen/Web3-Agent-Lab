@@ -1,0 +1,684 @@
+{
+  "schema": "testnet-local-review-regression-v1",
+  "startedAt": "2026-12-02T09:14:44.388Z",
+  "baselineCommit": "cb319fb70a9ed157185800bb66fffe2a79aa5e7c",
+  "branch": "codex/ui-agentpaytrace-20261202",
+  "node": "v24.19.0",
+  "platform": "win32",
+  "arch": "x64",
+  "out": ".\\artifacts\\v0.19.0-release\\regression",
+  "scope": "Windows local isolated integration and regression. No real testnet broadcasts, no GitHub update. Actual model and GUI runs reported separately.",
+  "selectedSteps": null,
+  "steps": [
+    {
+      "name": "01-budget-build",
+      "command": [
+        ".\\runtime\\node.exe",
+        "scripts/compile-budget.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:14:44.452Z",
+      "finishedAt": "2026-12-02T09:14:52.030Z",
+      "elapsedMs": 7577,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\01-budget-build.log",
+      "logSha256": "c2ff9fb2c9c68045767e4ffdbe4745419885fd36247ee43975314243bc063351",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\01-budget-build"
+    },
+    {
+      "name": "02-platform-build",
+      "command": [
+        ".\\runtime\\node.exe",
+        "--run",
+        "build"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:14:52.032Z",
+      "finishedAt": "2026-12-02T09:15:32.562Z",
+      "elapsedMs": 40530,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\02-platform-build.log",
+      "logSha256": "1ded0cd1f7c443ca6a2ef2681e7ebfbdc330ae1f2bb12b4b8eaa0656b5188256",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\02-platform-build"
+    },
+    {
+      "name": "03-doctor",
+      "command": [
+        ".\\runtime\\node.exe",
+        "dist/cli.mjs",
+        "doctor"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:15:32.563Z",
+      "finishedAt": "2026-12-02T09:15:32.791Z",
+      "elapsedMs": 228,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\03-doctor.log",
+      "logSha256": "3c1ccda59b9c29a8177fbf18afdce97ce6c873b988b0a3f2deddbae372c0755d",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\03-doctor"
+    },
+    {
+      "name": "04-typecheck",
+      "command": [
+        ".\\runtime\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.control.json",
+        "--noEmit"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:15:32.792Z",
+      "finishedAt": "2026-12-02T09:15:34.147Z",
+      "elapsedMs": 1355,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\04-typecheck.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\04-typecheck"
+    },
+    {
+      "name": "05-unit",
+      "command": [
+        ".\\runtime\\node.exe",
+        "--test",
+        "tests/*.test.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:15:34.148Z",
+      "finishedAt": "2026-12-02T09:16:43.446Z",
+      "elapsedMs": 69298,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": 317,
+        "pass": 317,
+        "fail": 0,
+        "skipped": 0
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\05-unit.log",
+      "logSha256": "70dd7ec6d7423f436a0184c3e143f3ca42949958b60655e734198b7454eca4d1",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\05-unit"
+    },
+    {
+      "name": "06-legacy-source",
+      "command": [
+        ".\\runtime\\node.exe",
+        "--import",
+        "./scripts/register-agentkit.mjs",
+        "--import",
+        "tsx",
+        "--test",
+        "tests/*.test.ts"
+      ],
+      "cwd": ".\\vendor\\legacy-source",
+      "startedAt": "2026-12-02T09:16:43.447Z",
+      "finishedAt": "2026-12-02T09:17:22.090Z",
+      "elapsedMs": 38642,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": 145,
+        "pass": 145,
+        "fail": 0,
+        "skipped": 0
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\06-legacy-source.log",
+      "logSha256": "c4c5636ee12cc5894abe4ef3b622b42de60bed71a98312ebc6a4ca468c9d2016",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\06-legacy-source"
+    },
+    {
+      "name": "07-testnet-integration",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/testnet-integration.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:17:22.091Z",
+      "finishedAt": "2026-12-02T09:17:53.030Z",
+      "elapsedMs": 30940,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\07-testnet-integration.log",
+      "logSha256": "b4e1b7d1d009b9e50730e32393cd09e03f7b6e75645ac7a2e07d8ef4556f20a6",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\07-testnet-integration"
+    },
+    {
+      "name": "08-original-api",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/legacy-regression-wrapper.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:17:53.031Z",
+      "finishedAt": "2026-12-02T09:18:25.040Z",
+      "elapsedMs": 32009,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\08-original-api.log",
+      "logSha256": "e973dc8888f0d02c1d23d9fe7cea85f28559cbe709e262e0abae15a69016be84",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\08-original-api"
+    },
+    {
+      "name": "09-allowance-matrix",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/legacy-allowance-matrix.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:18:25.041Z",
+      "finishedAt": "2026-12-02T09:18:31.381Z",
+      "elapsedMs": 6340,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\09-allowance-matrix.log",
+      "logSha256": "7d9ba37893fb9479cd86e0819c0156bbbedcffe160a64ecd477c6bf03a1f7abc",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\09-allowance-matrix"
+    },
+    {
+      "name": "10-peer-contract",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/peer-contract.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:18:31.383Z",
+      "finishedAt": "2026-12-02T09:18:48.269Z",
+      "elapsedMs": 16886,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\10-peer-contract.log",
+      "logSha256": "d0cf10f0df11535df46332c2235765fba0585fcebc5559acf1e4b8888d462323",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\10-peer-contract"
+    },
+    {
+      "name": "11-peer-integration",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/peer-integration.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:18:48.270Z",
+      "finishedAt": "2026-12-02T09:19:16.087Z",
+      "elapsedMs": 27818,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\11-peer-integration.log",
+      "logSha256": "debd68a7f1f0a8b014fc67cafa3e2fa76e3860d360546174fdeb3ebe1fea581c",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\11-peer-integration"
+    },
+    {
+      "name": "12-independent-workers",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/v2-integration.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:19:16.088Z",
+      "finishedAt": "2026-12-02T09:19:40.912Z",
+      "elapsedMs": 24824,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\12-independent-workers.log",
+      "logSha256": "bc29112179e2fec3576797385b9a6ad1c61abf255488a8af12fe1e240fb18a6b",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\12-independent-workers"
+    },
+    {
+      "name": "13-worker-shutdown-recovery",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/v2-shutdown-recovery.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:19:40.913Z",
+      "finishedAt": "2026-12-02T09:20:17.559Z",
+      "elapsedMs": 36646,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\13-worker-shutdown-recovery.log",
+      "logSha256": "dfa91bd286e73045a444fbe3e448b5b604e2074c12dbc8b5208741e8399c831a",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\13-worker-shutdown-recovery"
+    },
+    {
+      "name": "14-service-contract",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/service-contract.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:20:17.560Z",
+      "finishedAt": "2026-12-02T09:20:30.146Z",
+      "elapsedMs": 12585,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\14-service-contract.log",
+      "logSha256": "ba6c1472078bfa34d7eb35db58c7b528768b9a70aef36af5f72ba81100e1dd7f",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\14-service-contract"
+    },
+    {
+      "name": "15-service-integration",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/service-integration.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:20:30.146Z",
+      "finishedAt": "2026-12-02T09:21:39.156Z",
+      "elapsedMs": 69009,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\15-service-integration.log",
+      "logSha256": "11aa93f41fefa90c946e4af8c9aac2f233bdcbbc4958f490dbdb47bfafcd86dd",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\15-service-integration"
+    },
+    {
+      "name": "16-budget-core",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/budget-integration.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:21:39.157Z",
+      "finishedAt": "2026-12-02T09:22:14.711Z",
+      "elapsedMs": 35554,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\16-budget-core.log",
+      "logSha256": "c607e7db2d4bfac72881500a68b2b9378ab319e60d3585264ea077e636c0dbf3",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\16-budget-core"
+    },
+    {
+      "name": "17-budget-parameters",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/budget-parameter-matrix.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:22:14.712Z",
+      "finishedAt": "2026-12-02T09:23:05.605Z",
+      "elapsedMs": 50893,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\17-budget-parameters.log",
+      "logSha256": "fb4d17bea229bca13c4d1664306632fe0da8ebf91002f18028bd3f3910b22e58",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\17-budget-parameters"
+    },
+    {
+      "name": "18-budget-main",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/budget-main-integration.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:23:05.608Z",
+      "finishedAt": "2026-12-02T09:23:17.384Z",
+      "elapsedMs": 11776,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\18-budget-main.log",
+      "logSha256": "60989d36fff619a2b00b3aefccebd7fb1abc1139aef40d1413f0ae9b80f0b98f",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\18-budget-main"
+    },
+    {
+      "name": "19-budget-http",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/budget-http.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:23:17.387Z",
+      "finishedAt": "2026-12-02T09:23:33.612Z",
+      "elapsedMs": 16226,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\19-budget-http.log",
+      "logSha256": "26c50ff590c10579f3d69992c057bf7fdc6fd7838e9569e4111cc907908d5214",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\19-budget-http"
+    },
+    {
+      "name": "20-windows-launcher",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/budget-launcher.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:23:33.613Z",
+      "finishedAt": "2026-12-02T09:23:43.366Z",
+      "elapsedMs": 9753,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\20-windows-launcher.log",
+      "logSha256": "966c839a0a47e1250b295b9da43220f31b6a4fe13a292f008be098efe9095588",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\20-windows-launcher"
+    },
+    {
+      "name": "21-x402-ap2",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/research-payments.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:23:43.367Z",
+      "finishedAt": "2026-12-02T09:23:51.772Z",
+      "elapsedMs": 8405,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\21-x402-ap2.log",
+      "logSha256": "f19ba1f8a338975caba541f38803764abf731991467ca6d5019a37c70e5f95b0",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\21-x402-ap2"
+    },
+    {
+      "name": "22-mpp",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/research-payments-mpp.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:23:51.773Z",
+      "finishedAt": "2026-12-02T09:23:57.704Z",
+      "elapsedMs": 5930,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\22-mpp.log",
+      "logSha256": "81e4f81d3e503aa3c20f3156bbfb9ced3a88cf076b57aec69342c2feebc2b14c",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\22-mpp"
+    },
+    {
+      "name": "23-payment-adversarial",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/research-payments-adversarial.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:23:57.705Z",
+      "finishedAt": "2026-12-02T09:24:05.389Z",
+      "elapsedMs": 7684,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\23-payment-adversarial.log",
+      "logSha256": "95f76c76db3abeaa827f6e631e457d80fbd1df735c18b8d5188e4f7e60685627",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\23-payment-adversarial"
+    },
+    {
+      "name": "24-research-escrow",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/research-escrow.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:24:05.390Z",
+      "finishedAt": "2026-12-02T09:24:17.801Z",
+      "elapsedMs": 12412,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\24-research-escrow.log",
+      "logSha256": "140333601f1b7ada67e0f3394f767b8eea85241d2075893007e22e9dd2ef29d6",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\24-research-escrow"
+    },
+    {
+      "name": "25-research-engine",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/research-integration.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:24:17.802Z",
+      "finishedAt": "2026-12-02T09:24:52.503Z",
+      "elapsedMs": 34701,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\25-research-engine.log",
+      "logSha256": "f3972fe55bf285e8002d6f03c627c73ea23cf7d90c722cb08091612f55202e3d",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\25-research-engine"
+    },
+    {
+      "name": "26-research-dataset",
+      "command": [
+        ".\\runtime\\node.exe",
+        "tests/research-dataset-smoke.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-02T09:24:52.507Z",
+      "finishedAt": "2026-12-02T09:25:47.229Z",
+      "elapsedMs": 54722,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": ".\\artifacts\\v0.19.0-release\\regression\\26-research-dataset.log",
+      "logSha256": "2ccd327bef8b6f335e48283e1597e6ebe7f3ef8dee62a34a1b3c0d419315b2cb",
+      "artifacts": ".\\artifacts\\v0.19.0-release\\regression\\results\\26-research-dataset"
+    }
+  ],
+  "build": {
+    "sourceHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+    "builtAt": "2026-12-02T09:15:31.916Z",
+    "version": "0.19.0"
+  },
+  "finishedAt": "2026-12-02T09:25:47.230Z",
+  "passed": true,
+  "passedSteps": 26,
+  "failedSteps": 0
+}

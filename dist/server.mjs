@@ -494504,8 +494504,8 @@ var server = createServer(async (req, res) => {
       void shutdown();
       return;
     }
-    if (req.method === "GET" && ["/", "/index.html", "/app.js", "/style.css", "/local-model.html", "/local-model.js", "/local-model.css", "/model-backend.js", "/model-evidence.js"].includes(path4)) {
-      const file2 = path4 === "/" ? "index.html" : path4.slice(1);
+    if (req.method === "GET" && ["/", "/home.html", "/home.css", "/home.js", "/index.html", "/app.js", "/style.css", "/design-system.css", "/workspace-shell.js", "/local-model.html", "/local-model.js", "/local-model.css", "/model-backend.js", "/model-evidence.js"].includes(path4)) {
+      const file2 = path4 === "/" ? "home.html" : path4.slice(1);
       const content = await readFile2(join3(ROOT3, "public", file2));
       res.writeHead(200, { "Content-Type": file2.endsWith(".js") ? "text/javascript; charset=utf-8" : file2.endsWith(".css") ? "text/css; charset=utf-8" : "text/html; charset=utf-8" });
       return res.end(content);
@@ -494535,7 +494535,7 @@ async function shutdown() {
 }
 await mkdir4(DATA, { recursive: true });
 await budgetService?.init();
-if (!process.env.LAB_LIBRARY_ONLY) server.listen(PORT, "127.0.0.1", () => console.log(`Web3 Agent Lab V0.18.3 Transaction Recovery Beta http://127.0.0.1:${PORT}`));
+if (!process.env.LAB_LIBRARY_ONLY) server.listen(PORT, "127.0.0.1", () => console.log(`Web3 Agent Lab V0.19.0 AgentPayTrace UI Beta http://127.0.0.1:${PORT}`));
 server.on("error", (e) => {
   console.error(e.message);
   process.exit(1);

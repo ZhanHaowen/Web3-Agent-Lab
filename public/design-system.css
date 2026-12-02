@@ -1,0 +1,320 @@
+/* AgentPayTrace visual layer. Local assets only; no changes to execution semantics. */
+:root {
+  color-scheme: dark;
+  --bg: #101216; --surface: #191c22; --surface-raised: #20242b; --surface-inset: #13161b;
+  --ink: #edf0f4; --muted: #9ba5b4; --line: #30353f; --border: #30353f;
+  --gold: #f5ce57; --gold-hover: #ffdc77; --gold-soft: #f5ce5712;
+  --teal: #6cddc2; --teal-dark: #94ebd6; --teal-light: #19362f; --accent: #6cddc2;
+  --white: #191c22; --navy: #14161b; --navy-deep: #101216;
+  --red: #ff9099; --amber: #efd080; --shadow: 0 6px 24px #00000015;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+body { background: var(--bg); color: var(--ink); font-family: Inter, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; -webkit-font-smoothing: antialiased; }
+body.apt-workspace { display: block; font-size: 14px; line-height: 1.65; }
+* { scrollbar-width: thin; scrollbar-color: #434b58 transparent; }
+::selection { background: #f5ce5738; color: #fff; }
+body :is(h1,h2,h3,h4,strong) { color: var(--ink); }
+body h1 { font-size: clamp(25px,2.15vw,34px); font-weight: 650; line-height: 1.45; letter-spacing: -.8px; }
+body h2 { font-size: 17px; letter-spacing: -.2px; }
+body :is(p,.hint,.note,.field-note,.card-description,.reason-item) { color: var(--muted); }
+body .eyebrow { color: var(--gold); letter-spacing: 2px; font: 600 10px/1.5 "Segoe UI", sans-serif; text-transform: uppercase; }
+body a { color: inherit; }
+body :is(input,select,textarea) { color-scheme: dark; font: inherit; accent-color: var(--gold); }
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea) {
+  color: var(--ink); background: var(--surface-inset); border: 1px solid #383f49; border-radius: 8px;
+  min-width: 0; font-size: 13px; padding: 10px 12px; box-shadow: none;
+}
+body :is(input,textarea)::placeholder { color: #808b9d; }
+body :is(input,textarea,select):focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px #f5ce5712; }
+body :is(a,button,summary,[tabindex]):focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+body label,body .field { color: #d7dee7; font-weight: 500; }
+body :is(button,.button) {
+  color: #17191d; background: var(--gold); border: 1px solid transparent; border-radius: 8px;
+  font-weight: 600; box-shadow: none; transition: background .14s, border-color .14s, color .14s;
+}
+body :is(button,.button):hover:not(:disabled) { background: var(--gold-hover); border-color: transparent; box-shadow: none; }
+body :is(button,.button):active:not(:disabled) { transform: translateY(1px); }
+body :is(button,.button):disabled { opacity: .4; cursor: not-allowed; }
+body :is(.button.primary,button.primary) { background: var(--gold); color: #17191d; }
+body :is(.button.secondary,button.secondary,.secondary) { background: #222730; color: #c6cfdc; border-color: #3a414d; }
+body :is(.button.secondary,button.secondary):hover:not(:disabled) { background: #303640; border-color: #5a6575; color: #fff; }
+body :is(.button.danger,button.danger) { color: #ff9aa2; background: #352127; border-color: #5d323c; }
+body :is(.button.danger,button.danger):hover:not(:disabled) { background: #492830; color: #ffc3c8; }
+body .text-button { border: 0; color: #b5bfcc; background: transparent; font-weight: 500; }
+body .text-button:hover:not(:disabled) { color: var(--gold); background: transparent; }
+body :is(.card,.apt-secondary .apt-main section) { border-color: var(--line); background: var(--surface); box-shadow: var(--shadow); border-radius: 12px; }
+body .card { padding: 22px; }
+body .card-heading { margin-bottom: 19px; }
+body .card-heading .eyebrow { font-size: 9px; }
+body :is(pre,.raw-json,.environment-json) { background: #111419; border: 1px solid var(--line); color: #b8c7d5; border-radius: 8px; font-size: 11px; line-height: 1.85; }
+body :is(.pill,.badge,.tag) { border-radius: 5px; font-weight: 500; }
+body :is(.pill.muted,.count) { background: #2a303a; color: #bec7d3; }
+body :is(.pill.success,.badge.success) { background: #1b3932; color: #84e7cb; }
+body :is(.pill.warning,.badge.warning) { background: #3c3320; color: #f2d187; }
+body :is(.pill.danger,.badge.danger) { background: #3e242d; color: #ff9ba6; }
+body :is(.pass,.success-text) { color: #7ae0c1; }
+body :is(.fail,.error-text) { color: #ff9aa2; }
+body :is(th,td,.record,.assertion,.event-item,.run) { border-color: var(--line); }
+body table th { background: #22262e; color: #aebacb; font-weight: 500; }
+body table td { color: #d3dce7; }
+body .state-table th { background: #22262e; color: #aebacb; }
+body .field-note a,body .note a,body .model-backend-note a { color: var(--teal); }
+
+/* One navigation system across independently deployable experiment modules. */
+body .apt-sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 30; display: flex; flex-direction: column;
+  width: 224px; height: 100dvh; min-height: 0; padding: 27px 15px 18px;
+  background: #14161b; color: var(--muted); border-right: 1px solid #2a2e37; overflow-y: auto;
+}
+body .apt-brand { display: flex; align-items: center; gap: 10px; margin: 0 6px 30px; padding: 0; color: var(--ink); text-decoration: none; border: 0; }
+.apt-brand-mark { display: grid; place-items: center; width: 33px; height: 38px; flex-shrink: 0; color: var(--gold); }
+.apt-brand-mark svg { width: 32px; height: 36px; }
+.apt-brand-copy { font-size: 18px; font-weight: 700; letter-spacing: -.6px; line-height: 1.2; }
+.apt-brand-copy small { display: block; color: #8f99a9; font: 500 8px/1.4 "Segoe UI",sans-serif; letter-spacing: 1.7px; margin-top: 8px; }
+body .apt-sidebar nav { margin: 0; display: block; width: 100%; }
+body .apt-nav-group { display: grid; gap: 4px; margin: 0 0 21px; }
+body .apt-nav-label { margin: 0 12px 8px; color: #7d8798; font: 600 10px/1.5 "Segoe UI","Microsoft YaHei",sans-serif; letter-spacing: 1.5px; }
+body .apt-sidebar :is(.apt-nav-link,.nav-item) {
+  position: relative; width: 100%; display: flex; align-items: center; text-align: left; gap: 10px;
+  min-height: 42px; margin: 0; padding: 10px 12px; background: transparent; color: #a8b2c1;
+  border: 1px solid transparent; border-radius: 7px; box-shadow: none; font-size: 12px; font-weight: 500; line-height: 1.5; text-decoration: none;
+}
+body .apt-sidebar :is(.apt-nav-link,.nav-item):hover { background: #23262e; color: #f1f3f6; border-color: transparent; }
+body .apt-sidebar :is(.apt-nav-link[aria-current=page],.nav-item.active) { color: var(--gold); background: #f5ce5710; border-color: #f5ce571b; box-shadow: none; }
+body .apt-sidebar :is(.apt-nav-link[aria-current=page],.nav-item.active)::before { content: ""; width: 3px; height: 18px; border-radius: 3px; background: var(--gold); position: absolute; left: -1px; }
+.apt-nav-link svg,.apt-sidebar .nav-icon svg { width: 17px; height: 17px; flex-shrink: 0; }
+.apt-sidebar .nav-icon { display: inline-flex; width: 17px; height: 17px; }
+.apt-nav-link span { min-width: 0; }
+body .apt-sidebar .nav-end { color: #84909f; opacity: 1; font-size: 9px; }
+.apt-sidebar-note { margin: auto 8px 18px; padding: 18px 0 0; border-top: 1px solid #2c313a; font-size: 11px; line-height: 1.9; color: #99a4b4; }
+.apt-sidebar-note strong { font-size: 10px; color: var(--teal); display: block; letter-spacing: 1.4px; margin-bottom: 5px; }
+.apt-sidebar-note p { margin: 0; }
+.apt-sidebar-version { font: 10px/1.5 Consolas,monospace; color: #798598; margin: 0 8px; }
+body .apt-sidebar .connection { border-top: 1px solid #2c313a; padding: 16px 10px 0; margin-top: 3px; color: #b6c1ce; font-size: 11px; }
+body .apt-sidebar .connection small { color: #8b96a7; }
+body .apt-main { margin-left: 224px; min-width: 0; max-width: none; width: calc(100% - 224px); padding: 30px 32px; }
+body.apt-home .apt-main,body.apt-page-bnb-sdk .apt-main,body.apt-page-testnet .apt-main { padding: 0; }
+body .apt-mobile-bar,body .apt-nav-backdrop { display: none; }
+body > .apt-page-header { margin-left: 224px; padding: 15px 32px; min-height: 62px; border-bottom: 1px solid var(--line); background: #15181d; gap: 22px; }
+body > .apt-page-header>a { display: none; }
+body > .apt-page-header nav { margin: 0; gap: 20px; }
+body > .apt-page-header nav a { font-size: 12px; color: #b8c2d0; }
+body .apt-main>header.topbar { margin-bottom: 0; }
+body .apt-sidebar .apt-nav-label,body .apt-sidebar .apt-sidebar-note p { display: block; }
+.apt-sidebar-kicker { color: var(--teal); font-size: 9px; letter-spacing: 1.1px; }
+.apt-sidebar-note small { display: block; font-size: 9px; color: #8996a6; margin-top: 6px; }
+.apt-sidebar-version { display: flex; justify-content: space-between; }
+.apt-mobile-brand { font-size: 16px; font-weight: 650; letter-spacing: -.4px; }
+.apt-mobile-version { color: #9aa8b8; font: 10px Consolas,monospace; }
+body .apt-main>header { margin-bottom: 26px; }
+body .apt-main>header p { color: var(--muted); }
+body .apt-main .intro { margin-bottom: 22px; }
+
+/* Workbench: a deliberate hierarchy from intent, execution, to evidence. */
+body .topbar { height: 61px; padding: 0 32px; border-color: var(--line); background: #14171c; }
+body .breadcrumb { color: #909bad; font-size: 11px; }
+body #current-tab-label { color: #dbe2eb; }
+body .breadcrumb-separator { color: #505b6b; }
+body .topbar-meta { gap: 16px; }
+body .page-content { padding: 29px 32px 24px; max-width: 1720px; }
+body .page-title { margin-bottom: 22px; gap: 18px; }
+body .page-title h1 { margin-bottom: 8px; font-size: clamp(24px,2vw,32px); }
+body .page-title p { font-size: 12px; }
+body .chain-badge { background: #1c2229; border-color: #36414b; border-radius: 9px; padding: 12px 15px; font-size: 11px; }
+body .chain-badge small { color: #91a3b3; font-size: 10px; }
+body .status-dot.connected { background: #6cddc2; box-shadow: 0 0 0 4px #6cddc210; }
+.apt-pipeline { display: flex; align-items: center; gap: 8px; border-top: 1px solid #2b3038; padding: 17px 0 21px; margin: 0; }
+.apt-pipeline-label { color: #8996a8; font: 10px/1.4 Consolas,monospace; letter-spacing: 1px; margin-right: 12px; }
+.apt-pipeline-step { display: flex; align-items: center; gap: 8px; color: #c0cbd8; font-size: 11px; white-space: nowrap; }
+.apt-pipeline-step b { display: grid; place-items: center; width: 23px; height: 23px; background: #252b34; color: #a9b6c7; border: 1px solid #3b4350; border-radius: 6px; font: 10px/1 Consolas,monospace; }
+.apt-pipeline-step.ai b { color: #8ce6d2; border-color: #3e6c62; background: #20352f; }
+.apt-pipeline-step:last-child b { color: var(--gold); border-color: #655836; background: #332f23; }
+.apt-pipeline-line { height: 1px; background: #3b424d; min-width: 10px; flex: 1; max-width: 65px; }
+body .environment-picker { background: #1a1f26; border: 1px solid #303945; border-radius: 10px; padding: 16px 19px; margin-bottom: 22px; }
+body .environment-picker strong { font-size: 12px; color: #dbe4ee; }
+body .environment-picker p { color: #9aa8b8; font-size: 11px; }
+body .environment-choices a { color: #b9c7d8; border-color: #46505e; background: #252b35; }
+body .environment-choices .current { color: var(--teal); background: #1f3430; border-color: #3c685d; }
+body .onboarding { background: #1e2b27; border-color: #354f45; padding: 17px 20px; }
+body .onboarding p { color: #a6bcb2; }
+body .onboarding .step-number { border-color: #638b76; color: #bce9d2; }
+body .experiment-grid { grid-template-columns: minmax(325px,.82fr) minmax(0,1.65fr); gap: 22px; }
+body .workspace-column { gap: 20px; }
+body .configuration { border-top: 2px solid #f5ce5770; }
+body .run-overview { border-top: 2px solid #6cddc260; }
+body .field { font-size: 12px; gap: 8px; margin-bottom: 18px; }
+body :is(.experiment-mode-field,.task-parameters) { background: #151b21; border: 1px solid #34414b; border-radius: 8px; }
+body .outcome-grid>div { background: #1c252b; }
+body .balance-preview strong { color: #b0c8ce; }
+body .diagnostic-summary { color: #b6c9d7; }
+body #form-chain-balance { background: #1d2930; border-color: #36454d; color: #b2c7cf; }
+body .segmented { background: #111419; border-color: #373f4a; padding: 4px; gap: 5px; }
+body .segmented button { color: #9aa8bb; font-size: 12px; background: transparent; border: 0; }
+body .segmented button.selected { background: #32342c; color: var(--gold); box-shadow: inset 0 0 0 1px #f5ce5740; }
+body .segmented button:hover:not(:disabled) { background: #2c3039; }
+body .run-button { height: 44px; font-size: 13px; letter-spacing: .4px; }
+body .advanced { border-color: var(--line); }
+body .advanced summary { color: #d1dae5; }
+body .tool-options label { color: #c4d0dc; background: #232a32; border-color: #3a454f; }
+body .run-identity { border-color: var(--line); padding-bottom: 16px; }
+body .run-identity code { color: #a4b5c7; }
+body .metric-grid { padding: 21px 0 23px; }
+body .metric-grid strong { font-size: 30px; font-weight: 500; letter-spacing: -.6px; }
+body .metric-grid span { font-size: 11px; color: #9aa9ba; margin-bottom: 8px; }
+body .metric-grid>div { border-color: #353d48; padding-left: 18px; }
+body .metric-grid>div:first-child { padding-left: 0; }
+body .run-actions { gap: 8px; border-top: 1px solid #303741; padding-top: 17px; }
+body .run-actions .button { font-size: 11px; }
+body :is(.event-item,.bnb-event,.bnb-relation) { background: transparent; color: var(--ink); border-color: #2d3540; }
+body :is(.event-item:hover,.event-item.active,.bnb-event.selected,.bnb-event:hover,.bnb-relation:hover) { background: #23332f; color: #effff9; }
+body .event-marker { background: #254038; color: #85e1c7; }
+body .event-marker.model { background: #343048; color: #c3aff4; }
+body .event-marker.tx { background: #263a50; color: #91c8fa; }
+body .event-marker.error { background: #442b35; color: #ffa0b2; }
+body .event-item-summary,body .event-item-head time { color: #9aaabc; }
+body .event-seq { color: #8394a6; }
+body .empty-state { background: radial-gradient(ellipse at center,#6cddc206,transparent 65%); }
+body .empty-state h3 { color: #bdcbd9; }
+body .empty-state p { color: #98a8ba; }
+body .trace-path span { background: #242c34; border-color: #3a4651; color: #a9c4cf; }
+body .trace-path i { color: #718392; }
+body :is(.notification,.info-box,.scope-banner,.bnb-scope,.runtime-note,.evidence-source) { background: #1d302a; border-color: #3b5d50; color: #b2d5c5; }
+body :is(.notification,.info-box,.scope-banner,.bnb-scope,.runtime-note,.evidence-source) :is(strong,p,small) { color: #b8daca; }
+body :is(.notification.error,#bnb-sdk-app #notice[data-tone=error]) { background: #39252d; color: #ffacb5; border-color: #6b3a49; }
+body :is(.pause-banner,.offline-banner,.bnb-offline,.trace-missing,.trace-unlinked,.trace-warnings) { background: #302c20; border-color: #5c5131; color: #d5c18c; }
+body :is(.pause-banner,.offline-banner,.bnb-offline) :is(strong,p) { color: #e2cd97; }
+body :is(.outcome-grid,.state-blocks,.state-block,.state-summary,.diagnostic-item,.trace-tool,.trace-contract,.trace-transaction,.trace-model,.graph-relation-filters,.execution-graph-detail,.bnb-check,.protocol) { background: #1d252b; border-color: #38454d; color: #b3cbd1; }
+body :is(.trace-tool,.trace-transaction) { background: #171d23; }
+body :is(.execution-trace-summary,.execution-graph-heading h3,.trace-subheading,.trace-transaction-heading strong,.execution-graph-detail>strong,.trace-contract-address) { color: #a9d6c7; }
+body :is(.trace-data,.trace-model,.trace-internal,.trace-frame,.trace-contract,.trace-unlinked,.trace-warnings)>summary { color: #b3ccbf; }
+body .trace-identifiers,body .trace-transaction-heading code { color: #99b3ab; }
+body .trace-frame { border-left-color: #427263; }
+body .all-assertions>summary { color: #bacbd5; }
+body :is(.state-field-label,.state-table small,.state-table code,.state-blocks,.state-blocks strong) { color: #aebecd; }
+body #task-resolution-note { background: #24352c; border-color: #688b73; color: #c3d3c7; }
+body .execution-graph-preview,body .bnb-graph,body .graph { background-color: #121b21; background-image: radial-gradient(#47636b45 1px,transparent 1px); background-size: 17px 17px; border-color: #33464e; }
+body .graph-node rect,body .bnb-graph .node rect { fill: #233339; stroke: #527777; }
+body .graph-node:hover rect,body .graph-node:focus rect,body .graph-node.selected rect,body .bnb-graph .node:hover rect { fill: #304e43; stroke: #8be4bd; }
+body .graph-node.neighbor rect { stroke: #9bbcb2; }
+body :is(.graph-layer-title,.graph-node-type) { fill: #9ab7bb; }
+body .graph-node-label,body .bnb-graph text { fill: #e0efed; }
+body .bnb-graph .kind { fill: #9ab7bb; }
+body .execution-graph.expanded { background: #191e24; border-color: #5c8072; box-shadow: 0 0 0 100vmax #080b10cc; }
+body .execution-graph-detail .raw-json { background: #131a20; }
+body .page-footer,body footer { color: #8d9aac; font-size: 11px; border-top: 1px solid #282f39; }
+
+/* Secondary experiment screens retain their native controls and DOM IDs. */
+body.apt-secondary :is(.workspace,.experiment-workspace,.layout,.testnet-layout,.bnb-layout,.runtime-grid) { gap: 22px; }
+body.apt-secondary :is(.workspace,.experiment-workspace) { grid-template-columns: minmax(320px,.85fr) minmax(0,1.4fr); }
+body.apt-secondary .apt-main section { padding: 22px; }
+body.apt-secondary .apt-main :is(p.hint,p.note,section>p) { font-size: 12px; line-height: 1.8; }
+body.apt-secondary :is(#notice,#status,.notice) { background: #1e302b; color: #b6d3c6; border-color: #3b5d50; border-radius: 8px; }
+body.apt-secondary .metrics strong { color: var(--ink); font-size: 24px; font-weight: 550; }
+body.apt-secondary :is(.agents article,.participants article,.policy-card,.preset-card,.task-card,.agent-card) { background: #202832; color: #d5e1eb; border-color: #394552; }
+body.apt-secondary .run button { background: #232c36; color: #c5d4e3; border-color: #3a4958; }
+body:is(.apt-secondary,.apt-observer) .graph-node:not(g) { background: #223330; color: #b7d9cc; border-color: #3f6154; }
+body.apt-secondary :is(.bnb-outcomes,.connection-facts,.candidate-row,.network-card,.runtime-panel) { background: #1d252d; border-color: #394651; }
+body.apt-secondary :is(.protocol .state,.bnb-mono,.bnb-scope strong) { color: var(--teal); }
+body.apt-secondary .protocol-list { gap: 12px; }
+body.apt-secondary #model-native-evidence { background: var(--surface); }
+body.apt-secondary .results-column table { min-width: 480px; }
+body :is(input[type=checkbox],input[type=radio]),body .field :is(input[type=checkbox],input[type=radio]) { width: 15px; height: 15px; padding: 0; flex: 0 0 15px; }
+body .badge { background: #254037; color: #9be6cd; }
+body :is(.metric,.phase-status,.scope,#local-fields,#review-panel) { background: #202d32; color: #b9ccd2; border-color: #3d5359; }
+body .metric :is(span,strong) { color: #c1d6dd; }
+body .phase-status strong { color: #d0e4e8; }
+body.apt-secondary #notice:not(:empty) { background: #1e302b; color: #b6d3c6; }
+body .testnet-event { background: #1e2930; color: #d9e7ee; border-color: #374751; }
+body .testnet-event:hover { background: #2b3b3f; }
+body :is(.testnet-graph,#graph-view) { background: #131e25; border-color: #354850; }
+body .testnet-graph .tn-node rect,body .graph rect,body #graph-view svg rect { fill: #243940; stroke: #527777; }
+body .testnet-graph .tn-node:hover rect,body .graph rect:hover { fill: #375348; stroke: #8be4bd; }
+body .testnet-graph text,body .graph text,body #graph-view svg text { fill: #d8ebe8; }
+body .testnet-graph .tn-kind { fill: #9ab7bb; }
+body#testnet-app details>summary,body#bnb-sdk-app details>summary { color: #b3cfc2; }
+body#bnb-sdk-app #notice[data-tone=success] { background: #1f362b; color: #b2e3c8; border-color: #416650; }
+body.apt-page-budget .tx { background: #213239!important; color: #c0d9e0!important; }
+body .expected-actual { background: #152127; color: #bccfd7; }
+body .suggestion { color: #a8d2c3!important; }
+body.apt-observer section { background: var(--surface); border-color: var(--line); }
+body.apt-observer input[type=file] { background: #242c37; border: 1px solid var(--line); color: #c5d1df; padding: 12px; }
+body.apt-observer input::file-selector-button { background: var(--gold); color: #181b1e; padding: 7px 12px; border: 0; border-radius: 5px; margin-right: 12px; }
+body.apt-observer #graph-canvas svg rect { fill: #223438; stroke: #527777; }
+body.apt-observer #graph-canvas svg text { fill: #d4e8e4; }
+
+@media(min-width:1600px) {
+  body .page-content { padding: 35px 40px 30px; }
+  body .experiment-grid { grid-template-columns: minmax(360px,.85fr) minmax(0,1.65fr); }
+}
+@media(max-width:1200px) {
+  body .apt-main { padding: 25px 24px; }
+  body .page-content { padding: 25px 24px; }
+  body .topbar { padding: 0 24px; }
+  body .experiment-grid { grid-template-columns: 310px minmax(0,1fr); gap: 16px; }
+  body .card { padding: 18px; }
+  body .page-title { align-items: flex-start; }
+  body .chain-badge { max-width: 195px; }
+  body .chain-badge small { max-width: 150px; }
+  body .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 20px; }
+  body .metric-grid>div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .apt-pipeline-label { display: none; }
+  body.apt-secondary :is(.workspace,.experiment-workspace,.layout,.testnet-layout,.bnb-layout,.runtime-grid) { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width:1000px) {
+  body .experiment-grid,body .two-column { grid-template-columns: minmax(0,1fr); }
+  body .page-title { display: flex; }
+  body .chain-badge { display: flex; }
+  body .metric-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  body .metric-grid>div:nth-child(3) { padding-left: 18px; border-left: 1px solid #353d48; }
+  body .environment-picker { align-items: flex-start; }
+}
+@media(max-width:760px) {
+  body.apt-page-budget .apt-sidebar a.apt-nav-link,body.apt-page-budget .apt-sidebar a.apt-brand { display: flex; }
+  body .apt-mobile-bar { display: flex; position: sticky; top: 0; z-index: 35; height: 58px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 18px; background: #14161bf5; border-bottom: 1px solid #323741; }
+  body .apt-mobile-bar .apt-brand { margin: 0; gap: 8px; }
+  body .apt-mobile-bar .apt-brand-copy { font-size: 16px; }
+  body .apt-mobile-bar .apt-brand-copy small { display: none; }
+  body .apt-mobile-bar .apt-brand-mark { width: 25px; height: 27px; }
+  body .apt-mobile-bar .apt-brand-mark svg { width: 25px; height: 27px; }
+  body .apt-menu-toggle { display: flex; align-items: center; gap: 8px; padding: 7px 11px; color: #d6dfeb; background: #292f39; border-color: #444d5b; font-size: 12px; margin: 0; }
+  .apt-menu-toggle svg { width: 17px; height: 17px; }
+  body .apt-sidebar { transform: translateX(-100%); width: 245px; top: 58px; height: calc(100dvh - 58px); z-index: 34; transition: transform .18s ease-out; }
+  body.apt-nav-open .apt-sidebar { transform: translateX(0); }
+  body.apt-nav-open .apt-nav-backdrop { display: block; position: fixed; inset: 58px 0 0; z-index: 33; background: #06090dbb; border: 0; border-radius: 0; width: 100%; height: calc(100dvh - 58px); margin: 0; }
+  body .apt-main,body.apt-home .apt-main,body .apt-page-header { width: 100%; margin-left: 0; }
+  body .apt-main { padding: 22px 16px; }
+  body .apt-page-header { padding: 12px 16px; gap: 12px; }
+  body .apt-page-header nav { gap: 13px; }
+  body .apt-page-header span { font-size: 10px; }
+  body .topbar { padding: 0 16px; height: 48px; }
+  body .topbar-meta { gap: 10px; }
+  body .topbar-meta .pill:not(:first-child) { display: none; }
+  body .page-content { padding: 23px 16px; }
+  body .page-title { display: block; margin-bottom: 18px; }
+  body .page-title h1 { font-size: 25px; }
+  body .page-title .chain-badge { margin-top: 16px; width: fit-content; max-width: 100%; }
+  body .chain-badge small { max-width: none; }
+  .apt-pipeline { overflow: auto; gap: 6px; padding: 15px 0; }
+  .apt-pipeline-step { gap: 5px; font-size: 10px; }
+  .apt-pipeline-step b { width: 20px; height: 20px; font-size: 9px; }
+  .apt-pipeline-line { min-width: 8px; }
+  body .environment-picker { padding: 14px; display: block; }
+  body .environment-choices { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  body .onboarding { flex-wrap: wrap; padding: 15px; }
+  body .onboarding>.button { margin-left: 0; }
+  body .experiment-grid { display: grid; grid-template-columns: minmax(0,1fr); }
+  body .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body .metric-grid>div:nth-child(3) { border-left: 0; padding-left: 0; }
+  body .metric-grid strong { font-size: 27px; }
+  body .card,body.apt-secondary .apt-main section { padding: 18px; }
+  body :is(.form-row,.row) { flex-wrap: wrap; }
+  body :is(.fields,.protocol-list,.scene-settings,.agents,.runtime-grid,.outcome-grid) { grid-template-columns: minmax(0,1fr); }
+  body .outcome-grid>div+div { border-left: 0; border-top: 1px solid var(--line); }
+  body .page-footer { padding: 20px 16px; flex-wrap: wrap; gap: 8px; }
+  body .execution-graph.expanded { top: 65px; }
+  body .run-identity { flex-wrap: wrap; gap: 8px; }
+  body .run-identity code { font-size: 10px; max-width: 100%; }
+  body :is(.card-heading,.heading) { flex-wrap: wrap; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none!important; animation: none!important; } }
+@media print { body .apt-sidebar,body .apt-mobile-bar,body .apt-nav-backdrop { display: none; } body .apt-main { margin-left: 0; width: 100%; } }

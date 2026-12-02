@@ -1,9 +1,14 @@
-# V0.18.2 BNB SDK Beta 文档索引
+# V0.19.0 AgentPayTrace UI Beta 文档索引
 
-当前版本为 **V0.18.2 BNB SDK Beta**（package：`0.18.2`，prerelease）。本版新增独立 BNB SDK 实验室，并保留远端 V0.18.1 的跨路径预算更新：固定有效期、白名单、风险标签、人工审核及本地 ERC-1271 研究智能账户。原单 Agent、多 Agent、服务购买、采购支付研究、本地/API 双后端及六个 EVM 测试网基础任务配置继续保留。BNB 模块执行可核验的 SDK 脚本，不代表模型自主采购；该入口对公共链仅只读，身份登记及托管任务写入只发生在本地分叉。历史测试和合并后的发布验证分别记录。
+当前版本为 **V0.19.0 AgentPayTrace UI Beta**（package：`0.19.0`，prerelease）。本版新增 AgentPayTrace 展示首页，统一各实验页面的视觉、导航与手机布局。根路径 `/` 打开首页，原工作台保留在 `/index.html`，旧根路径标签兼容跳转。交易恢复、报价绑定、预算、支付研究及数据采集继续使用原机制；没有增加协议或公网写入范围。源码、更新说明与实际测试证据一起发布，不提供新的 EXE 或便携运行包。
 
 ## 本版先读
 
+- [V0.19.0 更新说明](V0.19.0-RELEASE-NOTES.md)：首页、统一界面、地址兼容、原功能影响及源码升级。
+- [V0.19.0 测试报告](V0.19.0-TEST-REPORT.md)与[公开证据](test-results/v0.19.0-publication/README.md)：本版构建、实际结果与未覆盖范围。
+- [当前操作指南](操作手册.md)：启动、首页、工作台与模块入口。
+- [UI 候选预览记录](UI-PREVIEW-2026-12-02.md)：保留 V0.18.3 UI 候选的历史测试身份，不替代 V0.19.0 验收。
+- [V0.18.3 历史更新说明](V0.18.3-RELEASE-NOTES.md)与[测试报告](V0.18.3-TEST-REPORT.md)：交易恢复、已接受报价约束及原适用范围。
 - [V0.18.2 更新说明](V0.18.2-RELEASE-NOTES.md)：BNB SDK 独立模块、四类实验、保留的预算更新及能力边界。
 - [BNB SDK 实验室操作手册](BNB-SDK-LAB-V0.18.2.md)：运行、暂停、记录检查、图导出和离线回放。
 - [V0.18.2 发布验证](releases/V0.18.2-publication-validation.md)：合入远端 V0.18.1 后的发布构建身份、回归及便携包结果。
@@ -27,7 +32,7 @@
 | BNB SDK 签名、部署探测、身份及未注资托管任务 | [BNB 实验室操作手册](BNB-SDK-LAB-V0.18.2.md) |
 | 测试网连接、五类基础任务、轨迹与离线复查 | [测试网操作指南](TESTNET-PREVIEW-GUIDE.md) |
 | 支付轨迹、任务/预算/采购策略推断实验 | [V0.17.0 研究指南](V0.17.0-RESEARCH-GUIDE.md) |
-| 判断本版集成范围与验证状态 | [V0.18.2 更新说明](V0.18.2-RELEASE-NOTES.md)、[发布验证](releases/V0.18.2-publication-validation.md) |
+| 判断本版更新范围与验证状态 | [V0.19.0 更新说明](V0.19.0-RELEASE-NOTES.md)、[测试报告](V0.19.0-TEST-REPORT.md) |
 | 原单 Agent 任务与平台模块选择 | [操作指南](操作手册.md) |
 | 任务发布、Agent 配置与独立 worker | [任务中心手册](操作手册_V0.15.1.md)、[Control API](control-api_V0.15.1.md) |
 | 双 Agent 协商换币 | [V0.14.1 手册](操作手册_V0.14.1.md) |
@@ -44,9 +49,9 @@
 
 ## 发布、验证与历史资料
 
-从 [V0.18.2 发布页](https://github.com/ZhanHaowen/Web3-Agent-Lab/releases/tag/V0.18.2) 选择 `Web3-Agent-Lab-V0.18.2-Windows-x64.zip`。GitHub 自动生成的 Source code ZIP 不含完整便携运行程序，源码安装需按 [README](../README.md#源码开发) 安装根依赖、隔离支付依赖和 BNB SDK 依赖（`pnpm run setup:bnb`）。
+从 [V0.19.0 发布页](https://github.com/ZhanHaowen/Web3-Agent-Lab/releases/tag/V0.19.0)查看源码发布与更新说明。GitHub 自动生成的 Source code ZIP 不含 Node、Anvil、模型权重或已安装依赖；源码安装需按 [README](../README.md#源码开发)安装根依赖、隔离支付依赖和 BNB SDK 依赖（`pnpm run setup:bnb`）。历史 [V0.18.2 发布页](https://github.com/ZhanHaowen/Web3-Agent-Lab/releases/tag/V0.18.2)的 Windows ZIP 只含当时版本，不能用来验证 V0.19.0。
 
-本版发布实测范围以 [V0.18.2 发布验证](releases/V0.18.2-publication-validation.md)为准。首轮 BNB 集成报告的源码摘要为 `99832d0799876455511da738315e8fceabb0fa885e2be432d7c951472ba7d4e4`，早于合入远端 V0.18.1 预算更新；其中 250/250 单元、26/26 阶段和 17/17 便携检查是该首轮构建的历史结果。V0.18.1 的[本地验证](releases/V0.18.1-validation.json)与 V0.18.0 的[验证报告](TESTNET-VALIDATION-REPORT.md)也保留各自身份。远端 CI 以对应提交的 Actions 结果为准。`build-info.json` 标识构建和源码摘要，实验完整性清单校验封存文件；完整性通过不等于任务成功或隐私攻击有效。
+本版发布实测范围以 [V0.19.0 测试报告](V0.19.0-TEST-REPORT.md)为准。以下记录保留原版本身份：[V0.18.2 发布验证](releases/V0.18.2-publication-validation.md)以及首轮 BNB 集成报告，后者源码摘要为 `99832d0799876455511da738315e8fceabb0fa885e2be432d7c951472ba7d4e4`，早于合入远端 V0.18.1 预算更新，其中 250/250 单元、26/26 阶段和 17/17 便携检查属于首轮构建。V0.18.1 的[本地验证](releases/V0.18.1-validation.json)与 V0.18.0 的[验证报告](TESTNET-VALIDATION-REPORT.md)也保留各自身份。远端 CI 以对应提交的 Actions 结果为准。`build-info.json` 标识构建和源码摘要，实验完整性清单校验封存文件；完整性通过不等于任务成功或隐私攻击有效。
 
 历史 V0.18.1 本地根单元235/235、预算浏览器25/25、测试网集成20/20及便携包6/6通过，其他预算套件见独立验证记录。V0.18.0 当时的26/26阶段和浏览器15/15记录不改写为本次结果。上述本地记录不代表推送后的 CI 已通过；八个真实 Qwen 历史样本的基础任务4/5、采购0/3结果没有改写为本次模型重测。
 

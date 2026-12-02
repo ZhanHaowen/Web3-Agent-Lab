@@ -9,6 +9,9 @@ let source=await readFile(join(root,'build/legacy-server.mjs'),'utf8');
 const baseline=JSON.parse(await readFile(join(root,'vendor/v013-build-info.json'),'utf8'));
 const pkg=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
 function replaceOnce(a,b){if(source.split(a).length!==2)throw Error('V013_ANCHOR_NOT_UNIQUE: '+a.slice(0,80));source=source.replace(a,b);}
+// Shared UI assets remain on the explicit static allowlist; no directory traversal or catch-all route.
+replaceOnce('["/", "/index.html", "/app.js", "/style.css", "/local-model.html", "/local-model.js", "/local-model.css", "/model-backend.js", "/model-evidence.js"]', '["/", "/home.html", "/home.css", "/home.js", "/index.html", "/app.js", "/style.css", "/design-system.css", "/workspace-shell.js", "/local-model.html", "/local-model.js", "/local-model.css", "/model-backend.js", "/model-evidence.js"]');
+replaceOnce('const file2 = path4 === "/" ? "index.html" : path4.slice(1);', 'const file2 = path4 === "/" ? "home.html" : path4.slice(1);');
 source='import { BnbSdkService } from "../src/bnb-sdk/service.mjs";\nimport { TestnetService } from "../src/testnet/service.mjs";\nimport { ResearchService } from "../src/research/service.mjs";\nimport { LocalModelService } from "../src/local-model/service.mjs";\nimport { BudgetService } from "../src/budget/service.mjs";\nimport { LabControl } from "../src/control/control.mjs";\nimport { ScenarioService } from "../src/scenario/service.mjs";\n'+source;
 const bridge=`
 var localModelService = (process.env.LAB_LIBRARY_ONLY||process.env.LAB_AGENT_WORKER)?null:new LocalModelService({dataDir:DATA,beforeChange:()=>{

@@ -1,0 +1,19 @@
+{
+  "version": "V0.19.0 AgentPayTrace UI Beta",
+  "buildHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+  "node": "v24.19.0",
+  "sqlite": "3.53.3",
+  "integrityValid": true,
+  "errors": [],
+  "checkedFiles": 802,
+  "changedFromV015": [
+    "src/scenario/service.mjs",
+    "src/scenario/agent-runtime.mjs",
+    "src/scenario/core.mjs",
+    "src/scenario/wallet-registry.mjs",
+    "public/services.html",
+    "public/service-ui.js"
+  ],
+  "historicalBaselineNote": "Historical hashes are comparison evidence. V0.16 changes are verified against the current build manifest.",
+  "network": "not accessed"
+}
