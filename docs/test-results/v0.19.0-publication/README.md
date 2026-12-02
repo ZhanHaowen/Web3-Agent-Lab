@@ -1,6 +1,6 @@
 # V0.19.0 公开测试证据
 
-本目录记录 V0.19.0 AgentPayTrace UI Beta 的本地 Windows 验证。测试构建源码摘要为 `b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf`。GitHub 独立 CI 的结果另行记录，不使用本地结果替代。
+本目录记录 V0.19.0 AgentPayTrace UI Beta 的本地 Windows 验证。测试构建源码摘要为 `b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf`。[GitHub 独立 CI](https://github.com/ZhanHaowen/Web3-Agent-Lab/actions/runs/46851064198)已通过；其[原字节证据与核验说明](ci/README.md)单独归档，没有使用本地结果替代。
 
 | 材料 | 内容与统计层级 |
 | --- | --- |

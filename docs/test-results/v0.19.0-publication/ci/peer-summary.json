@@ -1,0 +1,343 @@
+{
+  "suite": "peer-pending-and-accepted-quote-recovery",
+  "runId": "0dd0fae3-0299-40f6-a298-937dd1612f83",
+  "buildHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+  "platform": "win32",
+  "node": "v24.19.0",
+  "generatedAt": "2026-12-02T09:42:34.055Z",
+  "realEVM": true,
+  "realLLM": false,
+  "publicNetwork": false,
+  "records": [
+    {
+      "id": "P01",
+      "title": "Four dependent transactions remain single while pending, then settle exactly once",
+      "startedAt": "2026-12-02T09:39:21.834Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "3b682423-4629-42dc-ab0a-22a594e16bda",
+      "phases": [
+        {
+          "phase": 1,
+          "functionName": "approve",
+          "hash": "0x47a35290a9d55863ef38a46d78a0586e182521f335cf3c680b584dc89c452763",
+          "nonce": 0,
+          "pendingSteps": 5
+        },
+        {
+          "phase": 2,
+          "functionName": "createOrder",
+          "hash": "0xae1bb234a8a18e8fc3f8455966c68bfdc1b9f4bf8a7576e7381e66e543c982fd",
+          "nonce": 1,
+          "pendingSteps": 7
+        },
+        {
+          "phase": 3,
+          "functionName": "approve",
+          "hash": "0x413731046e644b028e14092cb824a5c4a449dea382c233848e1df68e8c9046dc",
+          "nonce": 0,
+          "pendingSteps": 12
+        },
+        {
+          "phase": 4,
+          "functionName": "fillOrder",
+          "hash": "0xf757f898d285151c0d3d4fe8e50fd97a4eb71455b5b63863ce135575968f643a",
+          "nonce": 1,
+          "pendingSteps": 14
+        }
+      ],
+      "evidence": [
+        "P01-settled.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:39:38.789Z"
+    },
+    {
+      "id": "P02",
+      "title": "Stop while createOrder is pending preserves open escrow and permits one refund",
+      "startedAt": "2026-12-02T09:39:38.790Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "0f7de593-1c99-4569-b12a-10372950844c",
+      "pendingHash": "0x21c5bff43dff64be48e623811f16048ca337efc8f38c803b2fd00f83368bbc62",
+      "evidence": [
+        "P02-open-after-stop.json",
+        "P02-refunded.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:39:52.357Z"
+    },
+    {
+      "id": "P03",
+      "title": "A real reverted order does not advance to buyer approval or settlement",
+      "startedAt": "2026-12-02T09:39:52.358Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "74b63659-9716-4c12-bb66-97a799890649",
+      "transactionStates": [
+        {
+          "functionName": "approve",
+          "state": "confirmed"
+        },
+        {
+          "functionName": "createOrder",
+          "state": "reverted"
+        }
+      ],
+      "evidence": [
+        "P03-reverted.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:40:09.165Z"
+    },
+    {
+      "id": "P04",
+      "title": "Confirmation arriving after the former five-second polling window resumes automatically",
+      "startedAt": "2026-12-02T09:40:09.166Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "a776fcfc-3a2f-4f16-814f-b3b7d20fbf96",
+      "waitingMs": 6500,
+      "hash": "0xb3137c50143147bd42909d12650a7965d37c9196d99d9076e31a5e494a98f0e9",
+      "resumedPhase": "createOrder",
+      "evidence": [
+        "P04-late-confirmation.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:40:26.327Z"
+    },
+    {
+      "id": "P05",
+      "title": "Repeated HTTP control idempotency key does not execute another decision or transaction",
+      "startedAt": "2026-12-02T09:40:26.327Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "5d614d5c-2e0b-4b06-b5ee-bc91b90143ba",
+      "controlId": "db31239e-910a-4800-b322-5ba65e3589a9",
+      "evidence": [
+        "P05-idempotent-control.json"
+      ],
+      "coverage": "HTTP control operation replay; lower-level semantic operation replay is covered by the gateway regression tests.",
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:40:40.673Z"
+    },
+    {
+      "id": "P06",
+      "title": "Injected response failure after broadcast reconciles the original hash",
+      "startedAt": "2026-12-02T09:40:40.674Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "0049dffa-4352-4cee-99e1-a1b10efb2115",
+      "hash": "0x7ffde26dfcd699e86a8b537231557e1172bb9b9ffb8bfbac234a60b9e2a8a91e",
+      "evidence": [
+        "P06-broadcast-fault.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:40:51.771Z"
+    },
+    {
+      "id": "P07",
+      "title": "Actual control-process crash after broadcast restores one durable transaction",
+      "startedAt": "2026-12-02T09:40:51.771Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "37e25864-e7b8-4603-b44d-11ca43c8280c",
+      "hash": "0xa0025c0da577f912e09a85e244c074bcbda150f3e10c84d099c5dddd98d2a043",
+      "actualCrashExitCode": 91,
+      "evidence": [
+        "P07-crash-recovered.json"
+      ],
+      "coverage": "Crash is after sendRawTransaction; a separate pre-broadcast crash point is not claimed by this case.",
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:41:07.962Z"
+    },
+    {
+      "id": "P08",
+      "title": "Invalid acceptance and post-acceptance quote changes are rejected before any changed trade",
+      "startedAt": "2026-12-02T09:41:07.963Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "ff705ce1-73e3-463a-b1c8-f9b1222e8e65",
+      "errors": [
+        "MESSAGE_RECIPIENT",
+        "ACCEPT_TERMS_OVERRIDE",
+        "QUOTE_ALREADY_ACCEPTED",
+        "TOOL_ADDITIONAL_PROPERTIES: amount"
+      ],
+      "protocolFixture": true,
+      "evidence": [
+        "P08-quote-guard.json",
+        "P08-model-protocol-requests.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:41:25.499Z"
+    },
+    {
+      "id": "P09",
+      "title": "Original peer workbench also recovers a stopped pending order and refunds it",
+      "startedAt": "2026-12-02T09:41:25.500Z",
+      "realEVM": true,
+      "independentWorkers": false,
+      "realLLM": false,
+      "publicNetwork": false,
+      "scenarioId": "8bdc4ed0-9fbe-48ae-a4e4-1dd02d529b7f",
+      "pendingOrderHash": "0x18ccbb87df91f1e268c01b9a1df20fa7a6d382e3119f3d539b30abfc860f712d",
+      "entryPoint": "original /api/scenarios workbench",
+      "evidence": [
+        "P09-workbench-refunded.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:41:31.379Z"
+    },
+    {
+      "id": "P10",
+      "title": "Actual crash before broadcast replays the same signed hash and completes the trade",
+      "startedAt": "2026-12-02T09:41:31.379Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "441459a1-5b3f-4524-9802-48e41ba473e6",
+      "actualCrashExitCode": 91,
+      "durable": {
+        "intentId": "f903da4c-dba4-4ca7-bd26-daf0c51b5c00",
+        "operationId": "55c565fe5e061b03f35404b115800a31e4208adf972b5d9b679a8f939ca3b124",
+        "nonce": 0,
+        "hash": "0x0b910ce3073a27380b056e459da5a283e6ffa1eddebd992a8e4ff797bae0197c",
+        "state": "broadcasting",
+        "chainTransaction": null,
+        "latestNonce": "0x0"
+      },
+      "finalTransactionCount": 4,
+      "evidence": [
+        "P10-prebroadcast-durable-evidence.json",
+        "P10-prebroadcast-crash-recovered.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:41:49.967Z"
+    },
+    {
+      "id": "P11",
+      "title": "A reverted early expiry can be retried explicitly after expiry and refunds once",
+      "startedAt": "2026-12-02T09:41:49.968Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "86635439-02df-4ee8-8eab-9a3e93824cd2",
+      "attempts": [
+        {
+          "operationId": "4810e03f87c11879aa1a6299ce0522ef35cd6dc6fb3b80de33051db113c09645",
+          "attempt": 1,
+          "intentId": "49dea4d3-09b9-4343-9224-b735ec141ac9",
+          "cleanupControlId": "811cd1fc-9fde-4d2c-9f8b-abea3efbfe69",
+          "hash": "0x2d1bdd63a2b2931fe209afa1664bc67ad6d482fea8f8e241b72b6f7484edacd6",
+          "nonce": 2,
+          "state": "reverted"
+        },
+        {
+          "operationId": "4810e03f87c11879aa1a6299ce0522ef35cd6dc6fb3b80de33051db113c09645",
+          "attempt": 2,
+          "intentId": "40680017-5673-49ac-b0dd-170e41965e9f",
+          "priorIntentId": "49dea4d3-09b9-4343-9224-b735ec141ac9",
+          "priorReceiptHash": "0x2d1bdd63a2b2931fe209afa1664bc67ad6d482fea8f8e241b72b6f7484edacd6",
+          "cleanupControlId": "1c341154-d87d-488c-b3f3-cba5c48915ef",
+          "hash": "0x5253c70cf7f07a952ccfeb42eb99d4c991abf499783b01db8aec7572fe8c0c96",
+          "nonce": 3,
+          "state": "confirmed"
+        }
+      ],
+      "evidence": [
+        "P11-early-expiry-reverted.json",
+        "P11-expiry-retry-refunded.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:42:04.707Z"
+    },
+    {
+      "id": "P12",
+      "title": "A genuinely stopped worker enters recovering and resumes to successful unlocked completion",
+      "startedAt": "2026-12-02T09:42:04.708Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "e670e344-ab27-4372-95d5-d3e542af5e66",
+      "workerBefore": {
+        "pid": 972,
+        "leaseEpoch": 1
+      },
+      "workerAfter": {
+        "pid": 5064,
+        "leaseEpoch": 3
+      },
+      "evidence": [
+        "P12-worker-offline.json",
+        "P12-worker-restarted-completed.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:42:20.360Z"
+    },
+    {
+      "id": "P13",
+      "title": "An open order with a prior worker failure can be cancelled directly without resuming trading",
+      "startedAt": "2026-12-02T09:42:20.360Z",
+      "realEVM": true,
+      "independentWorkers": true,
+      "realLLM": false,
+      "publicNetwork": false,
+      "executionId": "c2b3a7a7-6641-4ac3-8314-6e498de11bdc",
+      "tradingResumed": false,
+      "workerBefore": {
+        "pid": 2492,
+        "leaseEpoch": 1
+      },
+      "workerAfter": {
+        "pid": 9544,
+        "leaseEpoch": 3
+      },
+      "finalState": "completed",
+      "refundHash": "0x3f8bfe6a8e56381759b89533c87b004c55341c0d9192e9dd2c8f94f050c4a5ae",
+      "evidence": [
+        "P13-open-order-worker-failed.json",
+        "P13-direct-cancel-after-worker-failure.json"
+      ],
+      "status": "PASS",
+      "cleanupErrors": [],
+      "endedAt": "2026-12-02T09:42:34.055Z"
+    }
+  ],
+  "limitations": [
+    "No public-chain finality/reorganization test.",
+    "The model endpoint is a deterministic protocol fixture, not a claim about any LLM.",
+    "Source-level semantic operation replay across distinct model commands is tested separately; P05 exercises HTTP control replay."
+  ]
+}

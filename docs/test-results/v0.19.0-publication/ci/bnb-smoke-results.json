@@ -1,0 +1,14 @@
+{
+  "version": "0.19.0",
+  "results": [
+    {
+      "id": "eded4c2f-9cc9-411b-b90a-6484a38b1287",
+      "scenario": "x402-offline",
+      "state": "sealed",
+      "status": "passed",
+      "checkerStatus": "passed",
+      "events": 14,
+      "bundleFiles": 20
+    }
+  ]
+}

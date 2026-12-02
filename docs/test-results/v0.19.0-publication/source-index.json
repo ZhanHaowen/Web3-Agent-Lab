@@ -114,6 +114,72 @@
       "publishedBytes": 172992,
       "publishedSha256": "993c38396b334109fc0a5d7f3eace39542b2aeaffac65708cc0ca9003e0f3b15",
       "transformation": "verbatim approved public artifact"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/ci/bnb-smoke-results.json",
+      "published": "ci/bnb-smoke-results.json",
+      "sourceBytes": 272,
+      "sourceSha256": "57cff62940e4b4f57a1f1643a8ffaf6b2f1b7df1ef0d4215c9786299454e8f1a",
+      "publishedBytes": 272,
+      "publishedSha256": "57cff62940e4b4f57a1f1643a8ffaf6b2f1b7df1ef0d4215c9786299454e8f1a",
+      "transformation": "verbatim CI verification artifact; original GitHub report hashes are recorded in ci/independent-verification.json"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/ci/budget-results.json",
+      "published": "ci/budget-results.json",
+      "sourceBytes": 2288,
+      "sourceSha256": "f0fc874ac64f63e2633d111d1cd6eb2494067ed9f619f69e7dac63da7900c3d3",
+      "publishedBytes": 2288,
+      "publishedSha256": "f0fc874ac64f63e2633d111d1cd6eb2494067ed9f619f69e7dac63da7900c3d3",
+      "transformation": "verbatim CI verification artifact; original GitHub report hashes are recorded in ci/independent-verification.json"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/ci/full-summary.json",
+      "published": "ci/full-summary.json",
+      "sourceBytes": 24768,
+      "sourceSha256": "8cd5b86422807e2ea5a5900cdab58a2b0176086e34c0a3a4edb298ce8f25b5d6",
+      "publishedBytes": 24768,
+      "publishedSha256": "8cd5b86422807e2ea5a5900cdab58a2b0176086e34c0a3a4edb298ce8f25b5d6",
+      "transformation": "verbatim CI verification artifact; original GitHub report hashes are recorded in ci/independent-verification.json"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/ci/independent-verification.json",
+      "published": "ci/independent-verification.json",
+      "sourceBytes": 10098,
+      "sourceSha256": "d79350381f8f998c3499784de340b35349988099a0c2046ce1c56a3244e8c0fc",
+      "publishedBytes": 10098,
+      "publishedSha256": "d79350381f8f998c3499784de340b35349988099a0c2046ce1c56a3244e8c0fc",
+      "transformation": "verbatim CI verification artifact; original GitHub report hashes are recorded in ci/independent-verification.json"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/ci/legacy-acceptance-summary.json",
+      "published": "ci/legacy-acceptance-summary.json",
+      "sourceBytes": 9637,
+      "sourceSha256": "70c83ff76a602542e6ebaafbea34b06e65e5c7f15e095193a4c5784a0b86896e",
+      "publishedBytes": 9637,
+      "publishedSha256": "70c83ff76a602542e6ebaafbea34b06e65e5c7f15e095193a4c5784a0b86896e",
+      "transformation": "verbatim CI verification artifact; original GitHub report hashes are recorded in ci/independent-verification.json"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/ci/peer-summary.json",
+      "published": "ci/peer-summary.json",
+      "sourceBytes": 11739,
+      "sourceSha256": "3f64a8169da81bb4da373fb205ceb29fc80e19fa4713374b0e12db46c371c85b",
+      "publishedBytes": 11739,
+      "publishedSha256": "3f64a8169da81bb4da373fb205ceb29fc80e19fa4713374b0e12db46c371c85b",
+      "transformation": "verbatim CI verification artifact; original GitHub report hashes are recorded in ci/independent-verification.json"
+    },
+    {
+      "source": "artifacts/v0.19.0-release/public/ci/README.md",
+      "published": "ci/README.md",
+      "sourceBytes": 2774,
+      "sourceSha256": "1ac5161c20b9e4f998b3e4ad8157e3d4d2c9b53701b6457d01557ad0cccd6afd",
+      "publishedBytes": 2774,
+      "publishedSha256": "1ac5161c20b9e4f998b3e4ad8157e3d4d2c9b53701b6457d01557ad0cccd6afd",
+      "transformation": "verbatim CI verification artifact; original GitHub report hashes are recorded in ci/independent-verification.json"
     }
-  ]
+  ],
+  "ciRun": "https://github.com/ZhanHaowen/Web3-Agent-Lab/actions/runs/46851064198",
+  "testedCommit": "3d70743a76a0638165518fd0f45f82ae73ac97a0",
+  "updatedAt": "2026-12-02T09:43:59.934Z"
 }

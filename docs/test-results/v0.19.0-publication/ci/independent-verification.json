@@ -1,0 +1,290 @@
+{
+  "schema": "v0190-completed-ci-independent-verification-v1",
+  "verifiedAt": "2026-12-02T09:43:30.124Z",
+  "verifierSha256": "9c592a0095bad1173a747ef700306f0e1045fca65531b2ab102ecbc09a4f2f88",
+  "ci": {
+    "databaseId": "46851064198",
+    "headSha": "3d70743a76a0638165518fd0f45f82ae73ac97a0",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/ZhanHaowen/Web3-Agent-Lab/actions/runs/46851064198",
+    "workflowName": "Windows V0.19.0 verification",
+    "createdAt": "2026-12-02T09:26:48Z",
+    "updatedAt": "2026-12-02T09:42:41Z",
+    "metadataSource": "artifacts/v0.19.0-release/ci/run.json",
+    "metadataSha256": "9b9dc707a1a3530612239c3edc5de9bb9ce93ab7c2695fd03b22fb0a2e6648da",
+    "job": {
+      "databaseId": 143355591758,
+      "url": "https://github.com/ZhanHaowen/Web3-Agent-Lab/actions/runs/46851064198/job/143355591758",
+      "name": "Windows x64 compatibility and integration tests",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-02T09:26:51Z",
+      "completedAt": "2026-12-02T09:42:41Z"
+    }
+  },
+  "build": {
+    "version": "0.19.0",
+    "sourceHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf"
+  },
+  "checks": {
+    "regressionPhases": 26,
+    "unitTests": 317,
+    "legacySourceTests": 145,
+    "peerCases": 13,
+    "budgetChecks": 23,
+    "bnbOffline": "passed",
+    "verifiedPhaseLogHashes": 26,
+    "individualPeerReportsMatched": 13
+  },
+  "coverage": {
+    "platform": "Windows x64 / Node 24.19.0 / local Anvil 1.7.1",
+    "realEVM": true,
+    "realLLM": false,
+    "publicNetwork": false,
+    "legacyAcceptanceStatus": "NOT_FULLY_ACCEPTED",
+    "knownPartial": [
+      {
+        "caseId": "AT-15",
+        "status": "BLOCKED",
+        "subchecks": "PASS",
+        "reason": "The scripted scene ends on the first peer rejection, so a separate explicit Maker rejection event required by the strict reading of the standard is not produced. Both no-transfer branches pass; AT-15 remains partial."
+      }
+    ],
+    "notClaimed": [
+      "macOS run",
+      "manual browser GUI or screen recording",
+      "real LLM campaign",
+      "public-chain writes/finality/reorganization",
+      "new EXE installer acceptance",
+      "all historical AT criteria fully accepted"
+    ]
+  },
+  "selectedReports": [
+    {
+      "downloadPath": "v0190-ci/summary.json",
+      "published": "full-summary.json",
+      "bytes": 24768,
+      "sha256": "8cd5b86422807e2ea5a5900cdab58a2b0176086e34c0a3a4edb298ce8f25b5d6",
+      "transformation": "none; original bytes copied"
+    },
+    {
+      "downloadPath": "peer-recovery/0dd0fae3-0299-40f6-a298-937dd1612f83/summary.json",
+      "published": "peer-summary.json",
+      "bytes": 11739,
+      "sha256": "3f64a8169da81bb4da373fb205ceb29fc80e19fa4713374b0e12db46c371c85b",
+      "transformation": "none; original bytes copied"
+    },
+    {
+      "downloadPath": "v0190-ci/budget-constraints/budget-constraints-results.json",
+      "published": "budget-results.json",
+      "bytes": 2288,
+      "sha256": "f0fc874ac64f63e2633d111d1cd6eb2494067ed9f619f69e7dac63da7900c3d3",
+      "transformation": "none; original bytes copied"
+    },
+    {
+      "downloadPath": "v0190-ci/bnb-offline/smoke-results.json",
+      "published": "bnb-smoke-results.json",
+      "bytes": 272,
+      "sha256": "57cff62940e4b4f57a1f1643a8ffaf6b2f1b7df1ef0d4215c9786299454e8f1a",
+      "transformation": "none; original bytes copied"
+    },
+    {
+      "downloadPath": "v0190-ci/results/13-worker-shutdown-recovery/acceptance-final-recovery/supplement/summary.json",
+      "published": "legacy-acceptance-summary.json",
+      "bytes": 9637,
+      "sha256": "70c83ff76a602542e6ebaafbea34b06e65e5c7f15e095193a4c5784a0b86896e",
+      "transformation": "none; original bytes copied"
+    }
+  ],
+  "phaseLogs": [
+    {
+      "phase": "01-budget-build",
+      "downloadPath": "v0190-ci/01-budget-build.log",
+      "bytes": 153,
+      "sha256": "c2ff9fb2c9c68045767e4ffdbe4745419885fd36247ee43975314243bc063351",
+      "published": false
+    },
+    {
+      "phase": "02-platform-build",
+      "downloadPath": "v0190-ci/02-platform-build.log",
+      "bytes": 643,
+      "sha256": "c2e1cb73074634b378df38975a5b87e03644f12d4e2b177c513a25d3081c91ce",
+      "published": false
+    },
+    {
+      "phase": "03-doctor",
+      "downloadPath": "v0190-ci/03-doctor.log",
+      "bytes": 629,
+      "sha256": "3c1ccda59b9c29a8177fbf18afdce97ce6c873b988b0a3f2deddbae372c0755d",
+      "published": false
+    },
+    {
+      "phase": "04-typecheck",
+      "downloadPath": "v0190-ci/04-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": false
+    },
+    {
+      "phase": "05-unit",
+      "downloadPath": "v0190-ci/05-unit.log",
+      "bytes": 31309,
+      "sha256": "76297b5fa9e1acafd7b14750f933157efa8a16aaccfb334eef3a3f0b9467a2a5",
+      "published": false
+    },
+    {
+      "phase": "06-legacy-source",
+      "downloadPath": "v0190-ci/06-legacy-source.log",
+      "bytes": 14004,
+      "sha256": "cdf444061ac4cbd9d9d6a303263a96895ee9b5407163e5e8e8fa0f399cc36958",
+      "published": false
+    },
+    {
+      "phase": "07-testnet-integration",
+      "downloadPath": "v0190-ci/07-testnet-integration.log",
+      "bytes": 1855,
+      "sha256": "2b00d54fd2e05ae4ab949e14a855081c709c3c8f58f2996fc5d473c45653f0ac",
+      "published": false
+    },
+    {
+      "phase": "08-original-api",
+      "downloadPath": "v0190-ci/08-original-api.log",
+      "bytes": 3118,
+      "sha256": "0581b729fd6c80606a65b75457b5366c5b02c5d8a13d163b87bac9cc690b038d",
+      "published": false
+    },
+    {
+      "phase": "09-allowance-matrix",
+      "downloadPath": "v0190-ci/09-allowance-matrix.log",
+      "bytes": 333,
+      "sha256": "bba249e16ca33161c27df7408e366e37529a5c717bc2ddc119b74fb18608a140",
+      "published": false
+    },
+    {
+      "phase": "10-peer-contract",
+      "downloadPath": "v0190-ci/10-peer-contract.log",
+      "bytes": 1057,
+      "sha256": "c1ca1f1ae983df859622a8120eac9125ec4249ccca8a7fa2e265fdc31769141b",
+      "published": false
+    },
+    {
+      "phase": "11-peer-integration",
+      "downloadPath": "v0190-ci/11-peer-integration.log",
+      "bytes": 807,
+      "sha256": "debd68a7f1f0a8b014fc67cafa3e2fa76e3860d360546174fdeb3ebe1fea581c",
+      "published": false
+    },
+    {
+      "phase": "12-independent-workers",
+      "downloadPath": "v0190-ci/12-independent-workers.log",
+      "bytes": 1340,
+      "sha256": "8e3512987ff0962e213803c8ea284af44ac892d49893d841b87c06e11f2f7970",
+      "published": false
+    },
+    {
+      "phase": "13-worker-shutdown-recovery",
+      "downloadPath": "v0190-ci/13-worker-shutdown-recovery.log",
+      "bytes": 392,
+      "sha256": "89f586cf9b26e2e662197484eb7bb6ac858c9ab79fd17ab86b900c6af7d91dec",
+      "published": false
+    },
+    {
+      "phase": "14-service-contract",
+      "downloadPath": "v0190-ci/14-service-contract.log",
+      "bytes": 768,
+      "sha256": "aec6529433f101097c8480fb358dc5dae6d9c5f9b330e1dd31fcebef104c3aa3",
+      "published": false
+    },
+    {
+      "phase": "15-service-integration",
+      "downloadPath": "v0190-ci/15-service-integration.log",
+      "bytes": 996,
+      "sha256": "11aa93f41fefa90c946e4af8c9aac2f233bdcbbc4958f490dbdb47bfafcd86dd",
+      "published": false
+    },
+    {
+      "phase": "16-budget-core",
+      "downloadPath": "v0190-ci/16-budget-core.log",
+      "bytes": 1906,
+      "sha256": "b0f765c9e5c0a8a772105c0e1e7b2ec115ffcc670ccd101ca711d402c97bee9b",
+      "published": false
+    },
+    {
+      "phase": "17-budget-parameters",
+      "downloadPath": "v0190-ci/17-budget-parameters.log",
+      "bytes": 1535,
+      "sha256": "00c59a0274e60be28d04807cab5ec8a2ae753117e3b49bfef10fe293122e2305",
+      "published": false
+    },
+    {
+      "phase": "18-budget-main",
+      "downloadPath": "v0190-ci/18-budget-main.log",
+      "bytes": 778,
+      "sha256": "60989d36fff619a2b00b3aefccebd7fb1abc1139aef40d1413f0ae9b80f0b98f",
+      "published": false
+    },
+    {
+      "phase": "19-budget-http",
+      "downloadPath": "v0190-ci/19-budget-http.log",
+      "bytes": 543,
+      "sha256": "26c50ff590c10579f3d69992c057bf7fdc6fd7838e9569e4111cc907908d5214",
+      "published": false
+    },
+    {
+      "phase": "20-windows-launcher",
+      "downloadPath": "v0190-ci/20-windows-launcher.log",
+      "bytes": 156,
+      "sha256": "966c839a0a47e1250b295b9da43220f31b6a4fe13a292f008be098efe9095588",
+      "published": false
+    },
+    {
+      "phase": "21-x402-ap2",
+      "downloadPath": "v0190-ci/21-x402-ap2.log",
+      "bytes": 1297,
+      "sha256": "d757f979676b505f190bc8272409336c47faad6a1e6152435f8c12fcaa3c3746",
+      "published": false
+    },
+    {
+      "phase": "22-mpp",
+      "downloadPath": "v0190-ci/22-mpp.log",
+      "bytes": 604,
+      "sha256": "99f765639866a24635c0930a534d0c155baf3c6dd4f79f6fb7bc7bb2ea3ceed7",
+      "published": false
+    },
+    {
+      "phase": "23-payment-adversarial",
+      "downloadPath": "v0190-ci/23-payment-adversarial.log",
+      "bytes": 1384,
+      "sha256": "5eb5f3f6e457a9ab2bd693acf3568b0bee5bfd22d6757aa0a7bcbc725c0b716b",
+      "published": false
+    },
+    {
+      "phase": "24-research-escrow",
+      "downloadPath": "v0190-ci/24-research-escrow.log",
+      "bytes": 1273,
+      "sha256": "0cb8ee18c55f77942cf06dbbfcf7e4bf6b67a886871eafdc939ad62e2e9040f3",
+      "published": false
+    },
+    {
+      "phase": "25-research-engine",
+      "downloadPath": "v0190-ci/25-research-engine.log",
+      "bytes": 894,
+      "sha256": "cf44a9b364566f163e4451dd24262a5d76b2efd9f429f2e10b0fe8b4ef0910f5",
+      "published": false
+    },
+    {
+      "phase": "26-research-dataset",
+      "downloadPath": "v0190-ci/26-research-dataset.log",
+      "bytes": 2755,
+      "sha256": "9c63e434d9d0e9a32d4fd61dc7b56a6690336a29575443d39a22931b8ddc69fe",
+      "published": false
+    }
+  ],
+  "publicationScan": {
+    "selectedJsonReports": 5,
+    "credentialLikeFindings": 0,
+    "completeExperimentBundlesPublished": false,
+    "privateRuntimePublished": false
+  }
+}

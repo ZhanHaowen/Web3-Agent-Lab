@@ -1,0 +1,684 @@
+{
+  "schema": "testnet-local-review-regression-v1",
+  "startedAt": "2026-12-02T09:28:15.907Z",
+  "baselineCommit": "3d70743a76a0638165518fd0f45f82ae73ac97a0",
+  "branch": "main",
+  "node": "v24.19.0",
+  "platform": "win32",
+  "arch": "x64",
+  "out": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci",
+  "scope": "Windows local isolated integration and regression. No real testnet broadcasts, no GitHub update. Actual model and GUI runs reported separately.",
+  "selectedSteps": null,
+  "steps": [
+    {
+      "name": "01-budget-build",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "scripts/compile-budget.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:28:16.014Z",
+      "finishedAt": "2026-12-02T09:28:28.473Z",
+      "elapsedMs": 12458,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\01-budget-build.log",
+      "logSha256": "c2ff9fb2c9c68045767e4ffdbe4745419885fd36247ee43975314243bc063351",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\01-budget-build"
+    },
+    {
+      "name": "02-platform-build",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "--run",
+        "build"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:28:28.475Z",
+      "finishedAt": "2026-12-02T09:28:47.284Z",
+      "elapsedMs": 18808,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\02-platform-build.log",
+      "logSha256": "c2e1cb73074634b378df38975a5b87e03644f12d4e2b177c513a25d3081c91ce",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\02-platform-build"
+    },
+    {
+      "name": "03-doctor",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "dist/cli.mjs",
+        "doctor"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:28:47.285Z",
+      "finishedAt": "2026-12-02T09:28:47.686Z",
+      "elapsedMs": 401,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\03-doctor.log",
+      "logSha256": "3c1ccda59b9c29a8177fbf18afdce97ce6c873b988b0a3f2deddbae372c0755d",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\03-doctor"
+    },
+    {
+      "name": "04-typecheck",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.control.json",
+        "--noEmit"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:28:47.687Z",
+      "finishedAt": "2026-12-02T09:28:48.421Z",
+      "elapsedMs": 733,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\04-typecheck.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\04-typecheck"
+    },
+    {
+      "name": "05-unit",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "--test",
+        "tests/*.test.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:28:48.422Z",
+      "finishedAt": "2026-12-02T09:29:52.944Z",
+      "elapsedMs": 64522,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": 317,
+        "pass": 317,
+        "fail": 0,
+        "skipped": 0
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\05-unit.log",
+      "logSha256": "76297b5fa9e1acafd7b14750f933157efa8a16aaccfb334eef3a3f0b9467a2a5",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\05-unit"
+    },
+    {
+      "name": "06-legacy-source",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "--import",
+        "./scripts/register-agentkit.mjs",
+        "--import",
+        "tsx",
+        "--test",
+        "tests/*.test.ts"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\vendor\\legacy-source",
+      "startedAt": "2026-12-02T09:29:52.945Z",
+      "finishedAt": "2026-12-02T09:30:33.578Z",
+      "elapsedMs": 40633,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": 145,
+        "pass": 145,
+        "fail": 0,
+        "skipped": 0
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\06-legacy-source.log",
+      "logSha256": "cdf444061ac4cbd9d9d6a303263a96895ee9b5407163e5e8e8fa0f399cc36958",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\06-legacy-source"
+    },
+    {
+      "name": "07-testnet-integration",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/testnet-integration.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:30:33.579Z",
+      "finishedAt": "2026-12-02T09:30:57.341Z",
+      "elapsedMs": 23762,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\07-testnet-integration.log",
+      "logSha256": "2b00d54fd2e05ae4ab949e14a855081c709c3c8f58f2996fc5d473c45653f0ac",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\07-testnet-integration"
+    },
+    {
+      "name": "08-original-api",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/legacy-regression-wrapper.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:30:57.343Z",
+      "finishedAt": "2026-12-02T09:31:26.701Z",
+      "elapsedMs": 29358,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\08-original-api.log",
+      "logSha256": "0581b729fd6c80606a65b75457b5366c5b02c5d8a13d163b87bac9cc690b038d",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\08-original-api"
+    },
+    {
+      "name": "09-allowance-matrix",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/legacy-allowance-matrix.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:31:26.702Z",
+      "finishedAt": "2026-12-02T09:31:31.577Z",
+      "elapsedMs": 4874,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\09-allowance-matrix.log",
+      "logSha256": "bba249e16ca33161c27df7408e366e37529a5c717bc2ddc119b74fb18608a140",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\09-allowance-matrix"
+    },
+    {
+      "name": "10-peer-contract",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/peer-contract.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:31:31.578Z",
+      "finishedAt": "2026-12-02T09:31:44.939Z",
+      "elapsedMs": 13361,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\10-peer-contract.log",
+      "logSha256": "c1ca1f1ae983df859622a8120eac9125ec4249ccca8a7fa2e265fdc31769141b",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\10-peer-contract"
+    },
+    {
+      "name": "11-peer-integration",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/peer-integration.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:31:44.941Z",
+      "finishedAt": "2026-12-02T09:32:09.134Z",
+      "elapsedMs": 24192,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\11-peer-integration.log",
+      "logSha256": "debd68a7f1f0a8b014fc67cafa3e2fa76e3860d360546174fdeb3ebe1fea581c",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\11-peer-integration"
+    },
+    {
+      "name": "12-independent-workers",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/v2-integration.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:32:09.135Z",
+      "finishedAt": "2026-12-02T09:32:32.852Z",
+      "elapsedMs": 23717,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\12-independent-workers.log",
+      "logSha256": "8e3512987ff0962e213803c8ea284af44ac892d49893d841b87c06e11f2f7970",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\12-independent-workers"
+    },
+    {
+      "name": "13-worker-shutdown-recovery",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/v2-shutdown-recovery.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:32:32.853Z",
+      "finishedAt": "2026-12-02T09:33:13.843Z",
+      "elapsedMs": 40992,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\13-worker-shutdown-recovery.log",
+      "logSha256": "89f586cf9b26e2e662197484eb7bb6ac858c9ab79fd17ab86b900c6af7d91dec",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\13-worker-shutdown-recovery"
+    },
+    {
+      "name": "14-service-contract",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/service-contract.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:33:13.845Z",
+      "finishedAt": "2026-12-02T09:33:25.766Z",
+      "elapsedMs": 11921,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\14-service-contract.log",
+      "logSha256": "aec6529433f101097c8480fb358dc5dae6d9c5f9b330e1dd31fcebef104c3aa3",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\14-service-contract"
+    },
+    {
+      "name": "15-service-integration",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/service-integration.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:33:25.767Z",
+      "finishedAt": "2026-12-02T09:34:29.606Z",
+      "elapsedMs": 63838,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\15-service-integration.log",
+      "logSha256": "11aa93f41fefa90c946e4af8c9aac2f233bdcbbc4958f490dbdb47bfafcd86dd",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\15-service-integration"
+    },
+    {
+      "name": "16-budget-core",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/budget-integration.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:34:29.607Z",
+      "finishedAt": "2026-12-02T09:35:10.963Z",
+      "elapsedMs": 41356,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\16-budget-core.log",
+      "logSha256": "b0f765c9e5c0a8a772105c0e1e7b2ec115ffcc670ccd101ca711d402c97bee9b",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\16-budget-core"
+    },
+    {
+      "name": "17-budget-parameters",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/budget-parameter-matrix.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:35:10.964Z",
+      "finishedAt": "2026-12-02T09:36:06.446Z",
+      "elapsedMs": 55481,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\17-budget-parameters.log",
+      "logSha256": "00c59a0274e60be28d04807cab5ec8a2ae753117e3b49bfef10fe293122e2305",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\17-budget-parameters"
+    },
+    {
+      "name": "18-budget-main",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/budget-main-integration.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:36:06.447Z",
+      "finishedAt": "2026-12-02T09:36:20.259Z",
+      "elapsedMs": 13813,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\18-budget-main.log",
+      "logSha256": "60989d36fff619a2b00b3aefccebd7fb1abc1139aef40d1413f0ae9b80f0b98f",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\18-budget-main"
+    },
+    {
+      "name": "19-budget-http",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/budget-http.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:36:20.261Z",
+      "finishedAt": "2026-12-02T09:36:38.754Z",
+      "elapsedMs": 18494,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\19-budget-http.log",
+      "logSha256": "26c50ff590c10579f3d69992c057bf7fdc6fd7838e9569e4111cc907908d5214",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\19-budget-http"
+    },
+    {
+      "name": "20-windows-launcher",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/budget-launcher.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:36:38.756Z",
+      "finishedAt": "2026-12-02T09:36:52.986Z",
+      "elapsedMs": 14230,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\20-windows-launcher.log",
+      "logSha256": "966c839a0a47e1250b295b9da43220f31b6a4fe13a292f008be098efe9095588",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\20-windows-launcher"
+    },
+    {
+      "name": "21-x402-ap2",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/research-payments.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:36:52.987Z",
+      "finishedAt": "2026-12-02T09:37:01.274Z",
+      "elapsedMs": 8287,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\21-x402-ap2.log",
+      "logSha256": "d757f979676b505f190bc8272409336c47faad6a1e6152435f8c12fcaa3c3746",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\21-x402-ap2"
+    },
+    {
+      "name": "22-mpp",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/research-payments-mpp.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:37:01.275Z",
+      "finishedAt": "2026-12-02T09:37:07.382Z",
+      "elapsedMs": 6106,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\22-mpp.log",
+      "logSha256": "99f765639866a24635c0930a534d0c155baf3c6dd4f79f6fb7bc7bb2ea3ceed7",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\22-mpp"
+    },
+    {
+      "name": "23-payment-adversarial",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/research-payments-adversarial.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:37:07.383Z",
+      "finishedAt": "2026-12-02T09:37:15.124Z",
+      "elapsedMs": 7741,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\23-payment-adversarial.log",
+      "logSha256": "5eb5f3f6e457a9ab2bd693acf3568b0bee5bfd22d6757aa0a7bcbc725c0b716b",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\23-payment-adversarial"
+    },
+    {
+      "name": "24-research-escrow",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/research-escrow.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:37:15.125Z",
+      "finishedAt": "2026-12-02T09:37:25.995Z",
+      "elapsedMs": 10870,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\24-research-escrow.log",
+      "logSha256": "0cb8ee18c55f77942cf06dbbfcf7e4bf6b67a886871eafdc939ad62e2e9040f3",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\24-research-escrow"
+    },
+    {
+      "name": "25-research-engine",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/research-integration.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:37:25.996Z",
+      "finishedAt": "2026-12-02T09:37:56.958Z",
+      "elapsedMs": 30961,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\25-research-engine.log",
+      "logSha256": "cf44a9b364566f163e4451dd24262a5d76b2efd9f429f2e10b0fe8b4ef0910f5",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\25-research-engine"
+    },
+    {
+      "name": "26-research-dataset",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.19.0\\x64\\node.exe",
+        "tests/research-dataset-smoke.mjs"
+      ],
+      "cwd": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab",
+      "startedAt": "2026-12-02T09:37:56.959Z",
+      "finishedAt": "2026-12-02T09:38:47.921Z",
+      "elapsedMs": 50963,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "passed": true,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null
+      },
+      "log": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\26-research-dataset.log",
+      "logSha256": "9c63e434d9d0e9a32d4fd61dc7b56a6690336a29575443d39a22931b8ddc69fe",
+      "artifacts": "D:\\a\\Web3-Agent-Lab\\Web3-Agent-Lab\\artifacts\\test-results\\v0190-ci\\results\\26-research-dataset"
+    }
+  ],
+  "build": {
+    "sourceHash": "b358f582cef70c991a97e28f8d66adae582ec42a43da688157be0d269421fddf",
+    "builtAt": "2026-12-02T09:28:47.194Z",
+    "version": "0.19.0"
+  },
+  "finishedAt": "2026-12-02T09:38:47.923Z",
+  "passed": true,
+  "passedSteps": 26,
+  "failedSteps": 0
+}
